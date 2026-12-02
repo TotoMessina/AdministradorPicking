@@ -4,7 +4,7 @@ import { draftMarkupPrice } from '../../../services/productSalePrice';
 import { sizesOf, unitCost, unitsIn } from '../../../services/productPresentation';
 import { defaultProductCategory, resolveProductCategory } from '../../../services/productCategoryService';
 import { compositionCost, hasComposition } from '../../../services/productComposition';
-import type { Product } from '../api';
+import type { EanLookupResult, Product } from '../api';
 import { groqChat } from '../../../services/groqService';
 import { extractJson, type ProductSuggestion } from '../catalogEditorShared';
 import { type Row, type Field, nextKey } from './productSheetHelpers';
@@ -71,7 +71,7 @@ export function useProductSheetRows(ctx: ProductSheetProps) {
     } finally { setAiRow(null); }
   };
   const table = useRef<HTMLTableElement>(null);
-  const lookups = useRef(new Set<string>());
+  const lookups = useRef(new Map<string, EanLookupResult>());
 
   const update = (key: string, change: Partial<Row>) => setRows(previous => {
     const next = previous.map(row => row.key === key ? { ...row, ...change, error: '' } : row);

@@ -4,7 +4,7 @@ import { markupFromPrice } from '../../../services/productSalePrice';
 import { presentationCodeConflict, sizesError, storedSizes } from '../../../services/productPresentation';
 import { resolveProductCategory } from '../../../services/productCategoryService';
 import { compositionCost } from '../../../services/productComposition';
-import { errorMessage, retail } from '../api';
+import { errorMessage, retail, type EanLookupResult } from '../api';
 import { type Row, tagList } from './productSheetHelpers';
 import type { ProductSheetProps } from './useProductSheet';
 import type { useProductSheetRows } from './useProductSheetRows';
@@ -49,16 +49,31 @@ export function useProductSheetActions(ctx: ProductSheetProps & ReturnType<typeo
   const useCost = (row: Row) => { const { perUnit } = calc(row); update(row.key, { manual: false, markup: perUnit && Number(row.price) > 0 ? markupFromPrice(Number(row.price), perUnit) || defaultMarkup : row.markup || defaultMarkup }); };
 
   // Código leído o escrito: si el catálogo global lo conoce y la fila está vacía, completa nombre, marca y categoría.
-  const lookup = async (row: Row) => {
-    const code = row.code.trim();
-    if (mode !== 'new' || !/^\d{8,14}$/.test(code) || row.name.trim() || lookups.current.has(code)) return;
-    lookups.current.add(code);
+  const lookupCode = async (rowKey: string, rawCode: string): Promise<EanLookupResult | null> => {
+    const code = rawCode.trim();
+    if (mode !== 'new' || !/^\d{8,14}$/.test(code)) return null;
     try {
-      const found = await retail.lookupEan(code);
-      if (!found.found || !found.name) return;
-      setRows(previous => previous.map(item => item.key === row.key && !item.name.trim() ? { ...item, name: found.name!, brand: item.brand || found.brand || '',
-        emoji: found.emoji || item.emoji, categoryId: resolveProductCategory(categories, found.category_suggestion, found.name) || item.categoryId } : item));
-    } catch { /* La búsqueda es una ayuda: sin conexión se sigue cargando a mano. */ }
+      const cached = lookups.current.get(code);
+      const found = cached ?? await retail.lookupEan(code);
+      if (!cached) lookups.current.set(code, found);
+      if (!found.found || !found.name) return found;
+      setRows(previous => previous.map(item => item.key === rowKey && !item.name.trim() ? {
+        ...item,
+        name: found.name!,
+        brand: item.brand || found.brand || '',
+        emoji: found.emoji || item.emoji,
+        categoryId: resolveProductCategory(categories, found.category_suggestion, found.name) || item.categoryId,
+      } : item));
+      return found;
+    } catch {
+      /* La búsqueda es una ayuda: sin conexión se sigue cargando a mano. */
+      return null;
+    }
+  };
+
+  const lookup = async (row: Row) => {
+    if (row.name.trim()) return;
+    await lookupCode(row.key, row.code);
   };
 
   const moveInColumn = (event: KeyboardEvent<HTMLElement>) => {
@@ -139,5 +154,5 @@ export function useProductSheetActions(ctx: ProductSheetProps & ReturnType<typeo
   const totals = useMemo(() => ({ rows: pending.length }), [pending.length]);
   const disabled = busy || Boolean(saving);
 
-  return { validate, requestManual, useCost, lookup, moveInColumn, codeKey, save, errors, totals, disabled };
+  return { validate, requestManual, useCost, lookupCode, lookup, moveInColumn, codeKey, save, errors, totals, disabled };
 }

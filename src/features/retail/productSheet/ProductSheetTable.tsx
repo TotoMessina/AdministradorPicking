@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { AlertTriangle, ChevronDown, ChevronUp, Layers, Loader2, Trash2 } from 'lucide-react';
+import { AlertTriangle, Camera, ChevronDown, ChevronUp, Layers, Loader2, Trash2 } from 'lucide-react';
 import { PresentationChain } from '../PresentationChain';
 import { NumberInput } from '../../../components/NumberInput';
 import { askConfirm } from '../../../components/ConfirmHost';
@@ -15,7 +15,7 @@ export function ProductSheetTable({ state }: { state: ProductSheetState }) {
   const {
     mode, store, categories, onEditComposition, storeStep, isCombo, rows, setRows, aiRow, aiNotes,
     suggest, table, update, remove, calc, codesReady, changed, requestManual, useCost, lookup,
-    moveInColumn, codeKey, disabled,
+    moveInColumn, codeKey, openRowScanner, disabled,
   } = state;
   return (
     <div className="product-sheet-scroll" role="region" aria-label="Planilla de productos" tabIndex={-1}>
@@ -43,8 +43,11 @@ export function ProductSheetTable({ state }: { state: ProductSheetState }) {
           return <Fragment key={row.key}>
             <tr data-key={row.key} className={`${row.error ? 'has-error' : ''} ${row.original && changed(row) ? 'is-changed' : ''}`}>
               <td className="col-n">{row.error ? <AlertTriangle size={14} aria-label="Con error" /> : index + 1}</td>
-              <td data-col="code"><input value={row.code} maxLength={100} inputMode="numeric" autoComplete="off" aria-label={`Código de ${label}`} disabled={disabled}
-                onChange={event => update(row.key, { code: event.target.value })} onBlur={() => void lookup(row)} onKeyDown={event => codeKey(event, row)} /></td>
+              <td data-col="code"><div className="product-sheet-code-cell"><input value={row.code} maxLength={100} inputMode="numeric" autoComplete="off" aria-label={`Código de ${label}`} disabled={disabled}
+                onChange={event => update(row.key, { code: event.target.value })} onBlur={() => void lookup(row)} onKeyDown={event => codeKey(event, row)} />
+                <button type="button" className="icon-button product-sheet-cam-btn" disabled={disabled}
+                  aria-label={`Escanear código con cámara para ${label}`} title="Escanear código con cámara"
+                  onClick={() => openRowScanner(row, 'code')}><Camera size={15} /></button></div></td>
               <td data-col="name" className="col-name"><input value={row.name} maxLength={160} autoComplete="off" aria-label={`Nombre de ${label}`} disabled={disabled}
                 onChange={event => update(row.key, { name: event.target.value })} onKeyDown={moveInColumn} /></td>
               <td data-col="category"><select value={row.categoryId} aria-label={`Categoría de ${label}`} disabled={disabled} onKeyDown={moveInColumn}
@@ -87,13 +90,19 @@ export function ProductSheetTable({ state }: { state: ProductSheetState }) {
                 <strong>Presentaciones</strong>
                 <PresentationChain displayUnits={row.displayUnits} packUnits={row.packUnits} palletPacks={row.palletPacks} buying={row.presentation} />
                 <label>Unidades por display<NumberInput min={1} step={1} value={row.displayUnits} placeholder="No tiene" disabled={disabled} onValueChange={value => update(row.key, { displayUnits: value })} /></label>
-                {codesReady && <label>Código del display (EAN-13)<input value={row.displayCode} maxLength={40} inputMode="numeric" autoComplete="off" placeholder="Opcional" disabled={disabled}
+                {codesReady && <label>Código del display (EAN-13)<div className="product-sheet-code-field"><input value={row.displayCode} maxLength={40} inputMode="numeric" autoComplete="off" placeholder="Opcional" disabled={disabled}
                   onChange={event => update(row.key, { displayCode: event.target.value.replace(/\s/g, '') })} />
+                  <button type="button" className="icon-button product-sheet-cam-btn" disabled={disabled}
+                    aria-label={`Escanear código del display de ${label}`} title="Escanear código del display"
+                    onClick={() => openRowScanner(row, 'displayCode')}><Camera size={15} /></button></div>
                   {presentationCodeWarning(row.displayCode, 'display') && <small role="status">{presentationCodeWarning(row.displayCode, 'display')}</small>}</label>}
                 <label>Unidades por bulto<NumberInput min={1} step={1} value={row.packUnits} placeholder="No tiene" disabled={disabled} onValueChange={value => update(row.key, { packUnits: value })} />
                   {describe({ ...row, presentation: 'pack' }) && <small>{describe({ ...row, presentation: 'pack' })}</small>}</label>
-                {codesReady && <label>Código del bulto (DUN-14)<input value={row.packCode} maxLength={40} inputMode="numeric" autoComplete="off" placeholder="Opcional" disabled={disabled}
+                {codesReady && <label>Código del bulto (DUN-14)<div className="product-sheet-code-field"><input value={row.packCode} maxLength={40} inputMode="numeric" autoComplete="off" placeholder="Opcional" disabled={disabled}
                   onChange={event => update(row.key, { packCode: event.target.value.replace(/\s/g, '') })} />
+                  <button type="button" className="icon-button product-sheet-cam-btn" disabled={disabled}
+                    aria-label={`Escanear código del bulto de ${label}`} title="Escanear código del bulto"
+                    onClick={() => openRowScanner(row, 'packCode')}><Camera size={15} /></button></div>
                   {presentationCodeWarning(row.packCode, 'pack') && <small role="status">{presentationCodeWarning(row.packCode, 'pack')}</small>}</label>}
                 {codesReady && <label>Bultos por pallet<NumberInput value={row.palletPacks} min="1" max="100000" step="1" placeholder="Opcional" disabled={disabled}
                   onValueChange={value => update(row.key, { palletPacks: value })} />

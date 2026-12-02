@@ -107,7 +107,10 @@
   .product-sheet-scroll td[data-col]::before { justify-self: start; text-align: left; color: var(--tone-muted); font-size: 11px; font-weight: 600; }
   .product-sheet-scroll tbody tr > td { justify-items: stretch; text-align: left !important; }
   .product-sheet-scroll td input, .product-sheet-scroll td select { height: 40px; border: 1px solid var(--tone-border); border-radius: 8px; background: var(--tone-surface); text-align: left !important; }
-  .product-sheet-scroll td.col-name, .product-sheet-scroll td[data-col="name"] { grid-column: 1 / -1; }
+  .product-sheet-scroll td.col-name, .product-sheet-scroll td[data-col="name"], .product-sheet-scroll td[data-col="code"] { grid-column: 1 / -1; }
+  .product-sheet-code-cell { display: flex; align-items: center; gap: 6px; width: 100% !important; }
+  .product-sheet-code-cell input { flex: 1; width: auto !important; min-width: 0; }
+  .product-sheet-cam-btn { flex: none; width: 40px; height: 40px; min-width: 40px; min-height: 40px; border: 1px solid var(--tone-border); border-radius: 8px; background: var(--tone-surface); }
   .product-sheet-scroll td.col-n { display: none; }
   .product-sheet-scroll td.col-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 6px; width: auto; }
   .product-sheet-scroll tr.product-sheet-more, .product-sheet-scroll tr.product-sheet-error-row { display: block; }
@@ -141,3 +144,11 @@
 }
 .product-sheet-ai { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 10px; }
 .product-sheet-ai small { color: var(--tone-muted); font-size: 12px; }
+.product-sheet-scan-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; border: 1px solid var(--tone-border); border-radius: 10px; background: var(--tone-canvas, var(--tone-soft)); }
+.product-sheet-scan-bar small { color: var(--tone-muted); font-size: 12px; flex: 1 1 220px; }
+.product-sheet-code-cell { display: flex; align-items: center; gap: 2px; min-width: 155px; }
+.product-sheet-code-cell input { flex: 1; min-width: 100px; }
+.product-sheet-code-field { display: flex; align-items: center; gap: 6px; }
+.product-sheet-code-field input { flex: 1; min-width: 0; }
+.product-sheet-cam-btn { flex: none; padding: 0; min-width: 30px; min-height: 30px; width: 30px; height: 30px; color: var(--tone-accent); }
+.product-sheet-cam-btn:hover:not(:disabled) { background: var(--tone-accent-soft); }

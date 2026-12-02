@@ -1,11 +1,21 @@
-import { Loader2, Plus, X } from 'lucide-react';
+import { Loader2, Plus, ScanBarcode, X } from 'lucide-react';
+import { BarcodeCameraModal } from '../../components/BarcodeCameraModal';
 import './product-sheet.css';
 import { useProductSheet, type ProductSheetProps } from './productSheet/useProductSheet';
 import { ProductSheetTable } from './productSheet/ProductSheetTable';
 
+const scanFieldTitles = {
+  code: 'Escanear código de barras',
+  displayCode: 'Escanear código del display',
+  packCode: 'Escanear código del bulto',
+} as const;
+
 export function ProductSheet(props: ProductSheetProps) {
   const state = useProductSheet(props);
-  const { mode, onClose, blank, rows, setRows, saving, save, errors, totals, disabled } = state;
+  const {
+    mode, onClose, blank, rows, setRows, saving, save, errors, totals, disabled,
+    scanner, scanLog, openContinuousScanner, closeScanner, handleScan, undoScannedItem,
+  } = state;
   return <section className="retail-form product-sheet" aria-labelledby="product-sheet-title">
     <div className="product-sheet-head">
       <div>
@@ -14,6 +24,15 @@ export function ProductSheet(props: ProductSheetProps) {
       </div>
       <button type="button" className="icon-button" aria-label="Cerrar planilla" disabled={Boolean(saving)} onClick={onClose}><X size={18} /></button>
     </div>
+
+    {mode === 'new' && (
+      <div className="product-sheet-scan-bar">
+        <button type="button" className="secondary-button" disabled={disabled} onClick={openContinuousScanner}>
+          <ScanBarcode size={16} aria-hidden="true" /> Escanear varios con cámara
+        </button>
+        <small>Escaneá productos seguidos con el celular y después completá costos, cantidades y precios.</small>
+      </div>
+    )}
 
     <ProductSheetTable state={state} />
 
@@ -28,5 +47,16 @@ export function ProductSheet(props: ProductSheetProps) {
           {totals.rows ? `Guardar ${totals.rows} ${totals.rows === 1 ? 'producto' : 'productos'}` : mode === 'edit' ? 'Sin cambios' : 'Guardar'}</button>
       </div>
     </div>
+
+    <BarcodeCameraModal
+      open={scanner.open}
+      mode={scanner.open ? scanner.mode : 'single'}
+      title={scanner.open ? (scanner.mode === 'continuous' ? 'Modo escaneo continuo' : scanFieldTitles[scanner.field]) : ''}
+      subtitle={scanner.open && scanner.mode === 'single' ? `Para ${scanner.label}` : undefined}
+      scanLog={scanLog}
+      onUndoEntry={undoScannedItem}
+      onScan={handleScan}
+      onClose={closeScanner}
+    />
   </section>;
 }

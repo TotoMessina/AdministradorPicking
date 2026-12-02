@@ -2,6 +2,7 @@ import type { Category, Product, Store } from '../api';
 import type { Run } from '../Management';
 import { useProductSheetRows } from './useProductSheetRows';
 import { useProductSheetActions } from './useProductSheetActions';
+import { useProductSheetScanner } from './useProductSheetScanner';
 
 export type ProductSheetProps = {
   mode: 'new' | 'edit'; store: Store; products: Product[]; categories: Category[]; initial?: Product[];
@@ -15,7 +16,8 @@ export type ProductSheetProps = {
 export function useProductSheet(props: ProductSheetProps) {
   const s1 = useProductSheetRows(props);
   const s2 = useProductSheetActions({ ...props, ...s1 });
-  return { ...props, ...s1, ...s2 };
+  const s3 = useProductSheetScanner({ ...props, ...s1, ...s2 });
+  return { ...props, ...s1, ...s2, ...s3 };
 }
 
 export type ProductSheetState = ReturnType<typeof useProductSheet>;
