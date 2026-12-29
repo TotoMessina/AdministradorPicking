@@ -156,7 +156,7 @@ export function ActivityLog({ storeId, branches, active }: { storeId: string; br
               {item.after && key in item.after && <span className="activity-after">{show(key, item.after[key])}</span>}
             </li>)}</ul> : <span className="activity-muted">—</span>}</td>
             <td className="col-who" title={item.actor_email || 'Sistema'}>{item.actor_email || 'Sistema'}</td>
-            {branches.length > 1 && <td>{item.branch_id ? branchName(item.branch_id) : '—'}</td>}
+            {branches.length > 1 && <td className="col-branch">{item.branch_id ? branchName(item.branch_id) : '—'}</td>}
           </tr>)}
         </tbody>)}
       </table>

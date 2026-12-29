@@ -2,7 +2,7 @@
 .stock-count-open { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .stock-count-open li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid var(--tone-border); border-radius: 8px; background: var(--tone-soft); }
 .stock-count-start { display: grid; gap: 12px; }
-.stock-count-start fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; border: 0; padding: 0; margin: 0; }
+.stock-count-start fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; border: 0; padding: 0; margin: 0; }
 .stock-count-start > button { justify-self: start; }
 .stock-count-file { position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .stock-count-file input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }

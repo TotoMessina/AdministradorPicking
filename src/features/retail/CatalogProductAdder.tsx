@@ -251,17 +251,17 @@ export function CatalogProductAdder({ storeId, store, products, categories, busy
               <th scope="row"><span aria-hidden="true">{item.emoji || '📦'}</span> {item.name}{featuredCodes.has(item.ean_code) && <span className="featured-badge" title="Publicidad">{featuredCodes.get(item.ean_code)!.label}</span>}</th>
               <td className="col-brand">{item.brand || '—'}</td>
               {inStore ? <td colSpan={manual ? 3 : 4} className="catalog-adder-existing">Ya está en tu catálogo</td> : <>
-                <td className="col-category"><select value={line.categoryId} disabled={Boolean(progress)} aria-label={`Categoría de ${item.name}`} onKeyDown={moveInColumn}
+                <td className="col-category" data-label="Categoría"><select value={line.categoryId} disabled={Boolean(progress)} aria-label={`Categoría de ${item.name}`} onKeyDown={moveInColumn}
                   onChange={event => update(item.ean_code, { categoryId: event.target.value, selected: true })}>
                   {categories.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
                 </select></td>
-                <td className="col-money"><NumberInput min={0} step={0.01} value={line.cost} placeholder="—" disabled={Boolean(progress)}
+                <td className="col-money" data-label="Costo"><NumberInput min={0} step={0.01} value={line.cost} placeholder="—" disabled={Boolean(progress)}
                   aria-label={`Costo de ${item.name}`} onKeyDown={moveInColumn} onValueChange={cost => update(item.ean_code, { cost, ...(cost ? { selected: true } : {}) })} /></td>
-                {!manual && <td className="col-markup"><NumberInput id={`catalog-add-markup-${item.ean_code}`} min={-99.99} max={10000} step={0.01} value={line.markup} disabled={Boolean(progress)}
+                {!manual && <td className="col-markup" data-label="Ganancia %"><NumberInput id={`catalog-add-markup-${item.ean_code}`} min={-99.99} max={10000} step={0.01} value={line.markup} disabled={Boolean(progress)}
                   aria-label={`Ganancia de ${item.name}`} onKeyDown={moveInColumn} onValueChange={markup => update(item.ean_code, { markup })} /></td>}
-                {manual ? <td className="col-money"><NumberInput id={`catalog-add-price-${item.ean_code}`} min={0.01} step={0.01} value={line.price} placeholder="Sin precio" disabled={Boolean(progress)}
+                {manual ? <td className="col-money" data-label="Precio"><NumberInput id={`catalog-add-price-${item.ean_code}`} min={0.01} step={0.01} value={line.price} placeholder="Sin precio" disabled={Boolean(progress)}
                   aria-label={`Precio de ${item.name}`} onKeyDown={moveInColumn} onValueChange={price => update(item.ean_code, { price, ...(price ? { selected: true } : {}) })} /></td>
-                  : <td className={`col-money col-calculated${rowPrice(line) === null ? ' is-empty' : ''}`}>{rowPrice(line) === null ? 'Sin precio' : money(rowPrice(line)!)}</td>}
+                  : <td data-label="Precio" className={`col-money col-calculated${rowPrice(line) === null ? ' is-empty' : ''}`}>{rowPrice(line) === null ? 'Sin precio' : money(rowPrice(line)!)}</td>}
               </>}
             </tr>;
           })}</tbody>

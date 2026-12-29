@@ -176,11 +176,11 @@ export function PurchaseOrders({ store, branches, products, run, busy, active }:
                     {href && <a href={href} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackAd(store.id, offer.id, 'click', offer.ean_code)}
                       aria-label={`Contactar a ${offer.advertiser} por ${item.product.name}`}>{offer.cta_label || 'Contactar'}</a>}</span>;
                 })}{extras[group.key]?.includes(item.product.id) && !item.suggested && <button type="button" className="text-button purchase-orders-remove" onClick={() => removeExtra(group, item.product.id)}>Quitar</button>}</th>
-              <td className="is-number">{item.stock.toLocaleString('es-AR')}</td>
-              <td className="is-number">{item.min.toLocaleString('es-AR')}</td>
-              <td className="is-number">{perDay(item.dailySales)}</td>
-              <td className="is-number">{item.suggested ? item.suggested.toLocaleString('es-AR') : '—'}</td>
-              <td className="location-transfer-qty"><NumberInput min={0} step={1} value={qtyFor(group.key, item.product.id, item.suggested, item.pack)} disabled={disabled}
+              <td className="is-number" data-label="Hay">{item.stock.toLocaleString('es-AR')}</td>
+              <td className="is-number" data-label="Aviso">{item.min.toLocaleString('es-AR')}</td>
+              <td className="is-number" data-label="Por día">{perDay(item.dailySales)}</td>
+              <td className="is-number" data-label="Sugerido">{item.suggested ? item.suggested.toLocaleString('es-AR') : '—'}</td>
+              <td className="location-transfer-qty" data-label="Pedir"><NumberInput min={0} step={1} value={qtyFor(group.key, item.product.id, item.suggested, item.pack)} disabled={disabled}
                 aria-label={`Unidades a pedir de ${item.product.name}`} onFocus={event => event.currentTarget.select()}
                 onValueChange={value => setQuantities(previous => ({ ...previous, [`${group.key}|${item.product.id}`]: value }))} /></td>
             </tr>)}</tbody>
@@ -235,13 +235,13 @@ export function PurchaseOrders({ store, branches, products, run, busy, active }:
         </>}
         {order.status === 'received' && <>
           <p className="purchase-orders-summary">{missing.length ? `${missing.length} con faltantes` : 'Sin faltantes'} · {extra.length ? `${extra.length} con sobrantes o no pedidos` : 'sin sobrantes'} · {increases.length ? `${increases.length} con aumento de costo` : 'sin aumentos de costo'}</p>
-          <div className="table-scroll"><table className="purchase-orders-compare"><thead><tr><th scope="col">Producto</th><th scope="col" className="is-number">Pedido</th><th scope="col" className="is-number">Llegó</th><th scope="col" className="is-number">Diferencia</th><th scope="col" className="is-number">Costo</th></tr></thead>
+          <div className="table-scroll"><table className="purchase-orders-compare stack-table"><thead><tr><th scope="col">Producto</th><th scope="col" className="is-number">Pedido</th><th scope="col" className="is-number">Llegó</th><th scope="col" className="is-number">Diferencia</th><th scope="col" className="is-number">Costo</th></tr></thead>
             <tbody>{comparison.map(row => <tr key={row.product_id}>
               <td>{row.name}{!row.ordered && <small>No estaba en el pedido</small>}</td>
-              <td className="is-number">{row.ordered.toLocaleString('es-AR')}</td>
-              <td className="is-number">{row.received.toLocaleString('es-AR')}</td>
-              <td className={`is-number ${row.difference < 0 ? 'is-missing' : row.difference > 0 ? 'is-extra' : ''}`}>{row.difference === 0 ? 'OK' : row.difference < 0 ? `Faltan ${-row.difference}` : `Sobran ${row.difference}`}</td>
-              <td className={`is-number ${row.costIncrease ? 'is-missing' : ''}`}>{row.receivedCost !== null ? money(row.receivedCost) : '—'}{row.costIncrease ? <small>+{Math.round(row.costIncrease * 1000) / 10}% (antes {money(row.orderedCost || 0)})</small> : null}</td>
+              <td data-label="Pedido" className="is-number">{row.ordered.toLocaleString('es-AR')}</td>
+              <td data-label="Llegó" className="is-number">{row.received.toLocaleString('es-AR')}</td>
+              <td data-label="Diferencia" className={`is-number ${row.difference < 0 ? 'is-missing' : row.difference > 0 ? 'is-extra' : ''}`}>{row.difference === 0 ? 'OK' : row.difference < 0 ? `Faltan ${-row.difference}` : `Sobran ${row.difference}`}</td>
+              <td data-label="Costo" className={`is-number ${row.costIncrease ? 'is-missing' : ''}`}>{row.receivedCost !== null ? money(row.receivedCost) : '—'}{row.costIncrease ? <small>+{Math.round(row.costIncrease * 1000) / 10}% (antes {money(row.orderedCost || 0)})</small> : null}</td>
             </tr>)}</tbody></table></div>
         </>}
       </article></li>;

@@ -19,8 +19,8 @@ export function TransferFundSheet({ state }: { state: LocationTransfersState }) 
             const balance = balanceOf(place.id), open = openCash.find(row => row.location === place.id);
             return <tr key={place.id} className={account ? 'is-account' : undefined}>
               <th scope="row">{place.name}{account && <small className="money-account-tag">{accountKinds[account.kind]}{account.methods.length ? ` · cobra ${account.methods.map(method => accountMethodLabels[method]).join(', ')}` : ' · sin cobros asignados'}</small>}</th>
-              <td className={`is-number${balance < 0 ? ' is-negative' : ''}`}>{fundsLoaded ? money(balance) : '—'}{account && account.inflow !== 0 && <small className="money-account-tag">{money(account.inflow)} cobrados</small>}</td>
-              <td className="is-number">{open ? `${money(open.cash)} · ${open.shifts} ${open.shifts === 1 ? 'caja' : 'cajas'}` : '—'}</td>
+              <td data-label="Plata" className={`is-number${balance < 0 ? ' is-negative' : ''}`}>{fundsLoaded ? money(balance) : '—'}{account && account.inflow !== 0 && <small className="money-account-tag">{money(account.inflow)} cobrados</small>}</td>
+              <td data-label="En cajas abiertas" className="is-number">{open ? `${money(open.cash)} · ${open.shifts} ${open.shifts === 1 ? 'caja' : 'cajas'}` : '—'}</td>
               <td><div className="location-fund-actions">
                 <button type="button" className="secondary-button" disabled={disabled} onClick={() => openFund('income', place.id)}>Ingreso</button>
                 <button type="button" className="secondary-button" disabled={disabled || balance <= 0} onClick={() => openFund('transfer', place.id)}>Enviar</button>

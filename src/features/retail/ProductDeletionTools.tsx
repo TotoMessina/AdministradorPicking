@@ -122,13 +122,13 @@ export function DeletedProducts({ storeId, active, busy, run, onClose }: Common)
     {error && <p role="alert">{error} Podés volver a intentar con Actualizar.</p>}
     {loading && <p role="status">Cargando historial…</p>}
     {!loading && !error && !rows.length && <p>No hay registros para esta búsqueda.</p>}
-    <div className="table-scroll"><table>
+    <div className="table-scroll"><table className="stack-table">
       <thead><tr><th>Producto</th><th>Acción y fecha</th><th>Usuario y motivo</th><th>Acciones</th></tr></thead>
       <tbody>{rows.map((row, index) => <tr key={row.id}>
         <td><strong>{row.product_name}</strong><small>{row.product_code}</small></td>
-        <td>{row.event_type === 'restored' ? 'Restaurado' : row.event_type === 'prior' ? 'Eliminado antes del historial' : 'Eliminado'}<small>{row.occurred_at ? new Date(row.occurred_at).toLocaleString('es-AR') : 'Fecha anterior no disponible'}</small></td>
-        <td>{row.actor_email || (row.event_type === 'prior' ? 'Usuario no disponible' : 'Sistema / usuario no disponible')}<small>{row.reason || 'Sin motivo registrado'}</small></td>
-        <td>{row.currentActive === true ? 'En catálogo' : row.currentActive === null ? 'No disponible' : rows.findIndex(item => item.product_id === row.product_id) === index && (
+        <td data-label="Acción y fecha">{row.event_type === 'restored' ? 'Restaurado' : row.event_type === 'prior' ? 'Eliminado antes del historial' : 'Eliminado'}<small>{row.occurred_at ? new Date(row.occurred_at).toLocaleString('es-AR') : 'Fecha anterior no disponible'}</small></td>
+        <td data-label="Usuario y motivo">{row.actor_email || (row.event_type === 'prior' ? 'Usuario no disponible' : 'Sistema / usuario no disponible')}<small>{row.reason || 'Sin motivo registrado'}</small></td>
+        <td data-label="Acciones">{row.currentActive === true ? 'En catálogo' : row.currentActive === null ? 'No disponible' : rows.findIndex(item => item.product_id === row.product_id) === index && (
           <div className="button-row" style={{ gap: '0.4rem', flexWrap: 'wrap' }}>
             <button type="button" className="secondary-button" disabled={busy || loading} onClick={async () => {
               if (!active || busy || restoring.current || !await askConfirm(`¿Restaurar ${row.product_name} al catálogo? Se conservarán sus datos y stock actuales.`)) return;

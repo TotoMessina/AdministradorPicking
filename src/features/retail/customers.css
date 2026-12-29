@@ -10,7 +10,7 @@
 .customers-table .is-paid { color: #276345; }
 .customers-form { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--tone-border); border-radius: 10px; background: var(--tone-canvas); }
 .customers-form h3 { margin: 0; }
-.customers-form fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.customers-form fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .customers-form label { display: grid; gap: 6px; }
 .customers-form small { color: var(--tone-muted); }
 .customers-amount { display: flex; gap: 8px; }
@@ -36,7 +36,7 @@
 .customers-balance.is-credit strong, .customers-amount-cell.is-credit { color: #276345; }
 .customers-billing { grid-column: 1 / -1; }
 .customers-billing > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
-.customers-billing-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+.customers-billing-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-top: 10px; }
 .customers-guide { padding: 12px 14px; border: 1px solid var(--tone-border); border-radius: 12px; background: var(--tone-canvas); }
 .customers-guide summary { cursor: pointer; font-weight: 650; }
 .customers-guide p { margin: 10px 0 0; }
@@ -48,6 +48,10 @@
 .customers-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .customers-summary > div { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--tone-soft); }
 .customers-summary > div.is-debt { background: var(--tone-danger-soft); }
+@media (max-width: 600px) {
+  .customers-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .customers-summary > div:first-child { grid-column: 1 / -1; }
+}
 .customers-summary small, .customers-summary span { color: var(--tone-muted); font-size: 12px; }
 .customers-summary small { font-weight: 600; }
 .customers-summary strong { font-size: 20px; font-variant-numeric: tabular-nums; }

@@ -181,7 +181,7 @@ export function CatalogTable({ s }: { s: CatalogEditorState }) {
                         onClick={event => { editorTrigger.current = event.currentTarget; setNewCompositionProduct(false); setCompositionTarget(p); }}
                       >
                         <Layers size={14} aria-hidden="true" />
-                        <span>{hasComposition(p) ? 'Componentes' : 'Combo / sueltos'}</span>
+                        <span>{hasComposition(p) ? 'Componentes' : <>Combo<span className="action-label-extra"> / sueltos</span></>}</span>
                       </button>
                     )}
                     {!canEditCatalog && allowPriceEdit && p.sellable !== false && (

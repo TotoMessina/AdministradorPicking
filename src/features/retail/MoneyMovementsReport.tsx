@@ -83,16 +83,16 @@ export function MoneyMovementsReport({ storeId, from, to, active, onLoaded, focu
         <small>{rows.length} {rows.length === 1 ? 'movimiento' : 'movimientos'} · {money(total)}</small>
       </div>
       <div ref={tableRef} className="bank-detail-table" role="region" aria-label="Retiros y movimientos de plata" tabIndex={0}>
-        <table>
+        <table className="stack-table">
           <thead><tr><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col">Sale de</th><th scope="col">Va a</th><th scope="col" className="num">Importe</th><th scope="col">Motivo</th><th scope="col">Quién</th></tr></thead>
           <tbody>{rows.length ? rows.map(row => <tr key={`${row.origin}-${row.id}`} className={row.amount < 0 ? 'is-negative' : undefined}>
             <td>{when(row.at)}</td>
-            <td>{moneyKindLabels(row)}</td>
-            <td>{row.source || <span className="activity-muted">Exterior</span>}</td>
-            <td>{row.destination || <span className="activity-muted">Exterior</span>}</td>
-            <td className="num"><strong>{money(row.amount)}</strong></td>
-            <td className="money-report-note">{row.supplier_name ? `${row.supplier_name} · ` : ''}{row.note}</td>
-            <td>{row.actor || '—'}</td>
+            <td data-label="Tipo">{moneyKindLabels(row)}</td>
+            <td data-label="Sale de">{row.source || <span className="activity-muted">Exterior</span>}</td>
+            <td data-label="Va a">{row.destination || <span className="activity-muted">Exterior</span>}</td>
+            <td data-label="Importe" className="num"><strong>{money(row.amount)}</strong></td>
+            <td data-label="Motivo" className="money-report-note">{row.supplier_name ? `${row.supplier_name} · ` : ''}{row.note}</td>
+            <td data-label="Quién">{row.actor || '—'}</td>
           </tr>) : <tr><td colSpan={7} className="bank-detail-empty">Sin movimientos con estos filtros.</td></tr>}</tbody>
         </table>
       </div>

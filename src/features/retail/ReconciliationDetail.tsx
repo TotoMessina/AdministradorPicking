@@ -94,23 +94,23 @@ export function ReconciliationDetail({ storeId, method, label, from, to, onClose
       <p className="bank-detail-total" role="status">{query.trim() ? `${rows.length} de ${data.count} movimientos · ${money(shownTotal)}` : `${data.count} movimientos · Total ${money(data.total)}`}
         {data.count > data.rows.length && ` · Se muestran los ${data.rows.length} más recientes; acortá el período para ver todos.`}</p>
       <div className="bank-detail-table" role="region" aria-label={`Movimientos de ${label}`} tabIndex={0}>
-        {byDay ? <table>
+        {byDay ? <table className="stack-table">
           <thead><tr><th scope="col">Día</th><th scope="col" className="num">Ventas</th><th scope="col" className="num">Cant.</th><th scope="col" className="num">Devoluciones</th><th scope="col" className="num">Cobros de fiado</th><th scope="col" className="num">Total</th></tr></thead>
           <tbody>{days.length ? days.map(([key, d]) => <tr key={key}>
-            <th scope="row">{dayLabel(key)}</th><td className="num">{money(d.sales)}</td><td className="num">{d.count}</td>
-            <td className="num">{d.refunds ? money(d.refunds) : '—'}</td><td className="num">{d.collections ? money(d.collections) : '—'}</td>
-            <td className="num"><strong>{money(d.sales + d.refunds + d.collections)}</strong></td>
+            <th scope="row">{dayLabel(key)}</th><td data-label="Ventas" className="num">{money(d.sales)}</td><td data-label="Cant." className="num">{d.count}</td>
+            <td data-label="Devoluciones" className="num">{d.refunds ? money(d.refunds) : '—'}</td><td data-label="Cobros de fiado" className="num">{d.collections ? money(d.collections) : '—'}</td>
+            <td data-label="Total" className="num"><strong>{money(d.sales + d.refunds + d.collections)}</strong></td>
           </tr>) : <tr><td colSpan={6} className="bank-detail-empty">Sin movimientos.</td></tr>}</tbody>
-        </table> : <table>
+        </table> : <table className="stack-table">
           <thead><tr><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col">Ticket</th><th scope="col">Caja</th><th scope="col" className="num">Importe</th><th scope="col" className="num">Total venta</th><th scope="col">Quién</th></tr></thead>
           <tbody>{rows.length ? rows.map(row => <tr key={`${row.kind}-${row.id}`} className={row.amount < 0 ? 'is-negative' : row.return_status === 'voided' ? 'is-voided' : undefined}>
             <td>{time(row.at)}</td>
-            <td>{kindLabel(row)}{row.mixed && <small> · mixta</small>}{row.detail && <small className="bank-detail-note">{row.detail}</small>}</td>
-            <td>{row.ticket_number ? `T-${row.ticket_number}` : '—'}</td>
-            <td>{row.register || '—'}</td>
-            <td className="num"><strong>{money(row.amount)}</strong></td>
-            <td className="num">{row.total === null ? '—' : money(row.total)}</td>
-            <td>{row.actor || '—'}</td>
+            <td data-label="Tipo">{kindLabel(row)}{row.mixed && <small> · mixta</small>}{row.detail && <small className="bank-detail-note">{row.detail}</small>}</td>
+            <td data-label="Ticket">{row.ticket_number ? `T-${row.ticket_number}` : '—'}</td>
+            <td data-label="Caja">{row.register || '—'}</td>
+            <td data-label="Importe" className="num"><strong>{money(row.amount)}</strong></td>
+            <td data-label="Total venta" className="num">{row.total === null ? '—' : money(row.total)}</td>
+            <td data-label="Quién">{row.actor || '—'}</td>
           </tr>) : <tr><td colSpan={7} className="bank-detail-empty">Sin movimientos con este medio en el período.</td></tr>}</tbody>
         </table>}
       </div>

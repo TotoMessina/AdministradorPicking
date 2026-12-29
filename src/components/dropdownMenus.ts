@@ -27,7 +27,8 @@ function place(details: HTMLDetailsElement) {
   const menu = details.querySelector<HTMLElement>(':scope > [data-dropdown-menu]');
   if (!summary || !menu) return;
   const anchor = summary.getBoundingClientRect();
-  Object.assign(menu.style, { position: 'fixed', zIndex: '1150', top: '', bottom: '', left: '', right: 'auto', maxHeight: '', overflowY: 'auto' });
+  // `auto` y no vacío: si no, el `top` de la hoja de estilos sigue valiendo y, al abrir hacia arriba, deja el menú fuera de la pantalla.
+  Object.assign(menu.style, { position: 'fixed', zIndex: '1150', top: 'auto', bottom: 'auto', left: '', right: 'auto', maxHeight: '', overflowY: 'auto' });
   const width = Math.min(menu.offsetWidth, window.innerWidth - 2 * MARGIN);
   const { top, bottom } = freeArea();
   const below = bottom - anchor.bottom - 6;

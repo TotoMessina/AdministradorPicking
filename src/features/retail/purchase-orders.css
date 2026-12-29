@@ -22,8 +22,23 @@
 .purchase-orders-compare .is-extra { color: #8a5a00; font-weight: 600; }
 @container purchase-orders (max-width: 620px) {
   .purchase-orders .location-transfer-actions button, .purchase-orders .location-transfer-record-actions button { width: 100%; min-height: 44px; justify-content: center; }
-  .purchase-orders .location-transfer-sheet table { min-width: 0; }
-  .purchase-orders .location-transfer-sheet tbody th { white-space: normal; max-width: 40vw; }
+  .purchase-orders-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .purchase-orders-filters label { min-width: 0; }
+  .purchase-orders-filters label:first-child { grid-column: 1 / -1; }
+  /* Sin ancho para la planilla: cada producto es una tarjeta con sus números y la cantidad a pedir. */
+  .purchase-orders .location-transfer-sheet { max-height: none; }
+  .purchase-orders .location-transfer-sheet table { display: block; min-width: 0; }
+  .purchase-orders .location-transfer-sheet thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .purchase-orders .location-transfer-sheet tbody { display: block; }
+  .purchase-orders .location-transfer-sheet tbody tr { display: grid; grid-template-columns: repeat(4, auto) minmax(76px, 1fr); align-items: end; gap: 6px 8px; padding: 10px; border-bottom: 1px solid var(--tone-border); }
+  .purchase-orders .location-transfer-sheet tbody tr:last-child { border-bottom: 0; }
+  .purchase-orders .location-transfer-sheet tbody tr > * { min-width: 0; padding: 0; border: 0; background: transparent; }
+  .purchase-orders .location-transfer-sheet tbody tr.is-over { background: color-mix(in srgb, #c0392b 8%, var(--tone-surface)); }
+  .purchase-orders .location-transfer-sheet tbody th { position: static; grid-column: 1 / -1; max-width: none; color: var(--tone-ink); font-size: 14px; font-weight: 600; white-space: normal; overflow-wrap: anywhere; }
+  .purchase-orders .location-transfer-sheet td[data-label] { text-align: left; }
+  .purchase-orders .location-transfer-sheet td[data-label]::before { content: attr(data-label); display: block; color: var(--tone-muted); font-size: 11px; }
+  .purchase-orders .location-transfer-sheet td.location-transfer-qty { text-align: right; }
+  .purchase-orders .location-transfer-sheet .location-transfer-qty input { width: 100%; max-width: 110px; min-height: 40px; }
 }
 .purchase-orders-manual { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
 .purchase-orders-manual label { display: grid; gap: 6px; min-width: 220px; flex: 1 1 220px; }
@@ -33,3 +48,6 @@
 .purchase-orders-found button { display: grid; width: 100%; gap: 2px; padding: 8px 10px; border: 1px solid var(--tone-border); border-radius: 8px; background: var(--tone-surface); color: inherit; text-align: left; cursor: pointer; }
 .purchase-orders-found small { color: var(--tone-muted); font-size: 12px; }
 .purchase-orders-remove { display: block; padding: 0; font-size: 12px; }
+@media (max-width: 760px) { .retail-panel .purchase-orders.retail-panel { padding: 0; border: 0; box-shadow: none; } }
+.purchase-orders .location-transfer-sheet tbody th { white-space: normal; overflow-wrap: anywhere; }
+@container (max-width: 270px) { .purchase-orders .location-transfer-sheet tbody tr { grid-template-columns: repeat(4, auto); } .purchase-orders .location-transfer-sheet td.location-transfer-qty { grid-column: 1 / -1; text-align: left; } }

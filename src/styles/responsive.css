@@ -9,7 +9,8 @@
 @media (max-width: 960px) {
   .app-shell { display: block; }
   .app-sidebar { position: relative; height: auto; padding: 16px 24px; overflow: visible; border-right: 0; border-bottom: 1px solid var(--tone-border); display: flex; flex-direction: column; gap: 14px; }
-  .brand { padding: 0; margin-bottom: 0; }
+  .brand { padding: 0 140px 0 0; margin-bottom: 0; }
+  .store-brand-text { display: block; text-overflow: ellipsis; white-space: nowrap; }
   .mobile-account-toggle { display: none !important; }
   .app-sidebar nav { width: 100%; flex-direction: row; gap: 6px; }
   .nav-item { justify-content: center; padding: 10px; }

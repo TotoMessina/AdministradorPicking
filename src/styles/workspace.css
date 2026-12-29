@@ -3,9 +3,11 @@
 .app-sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; padding: 24px 16px 16px; border-right: 1px solid var(--tone-border); background: var(--tone-surface); overflow-y: auto; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 4px; margin-bottom: 18px; }
 .brand-mark { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: white; background: var(--tone-accent); flex-shrink: 0; }
-.store-brand-name { display: flex; flex-direction: column; justify-content: center; min-width: 0; font-size: 15px; font-weight: 700; line-height: 1.25; }
-.store-brand-title { display: flex; align-items: center; gap: 6px; max-width: 100%; }
-.store-brand-text { min-width: 0; overflow-wrap: break-word; }
+.store-brand-name { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; font-size: 15px; font-weight: 700; line-height: 1.25; }
+/* Nombre y conexión arriba; la sucursal va siempre en su propio renglón para no aplastar el nombre. */
+.store-brand-title { display: grid; grid-template-columns: minmax(0, max-content) 16px; justify-content: start; align-items: center; gap: 5px 6px; max-width: 100%; }
+.store-brand-text { display: -webkit-box; min-width: 0; overflow: hidden; overflow-wrap: break-word; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.store-brand-title > .branch-slide-trigger { grid-column: 1 / -1; justify-self: start; }
 .brand-sub { display: none; }
 .store-switch { display: grid; gap: 7px; font-size: 11px; color: var(--tone-muted); margin: 28px 0 20px; }
 .store-switch select { width: 100%; font-size: 13px; color: var(--tone-ink); background: var(--tone-canvas); border-color: var(--tone-border); }
@@ -333,7 +335,7 @@ td button { min-height: 32px; padding: 6px 8px; font-size: 12px; }
   margin-top: 1px;
 }
 .catalog-list .product-code {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--tone-muted);
   font-family: var(--font-mono, monospace);
 }
@@ -650,6 +652,9 @@ td button { min-height: 32px; padding: 6px 8px; font-size: 12px; }
 .catalog-tools > summary::-webkit-details-marker { display: none; }
 .catalog-tools > summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; padding: 11px 13px; border: 1px solid var(--tone-border); background: white; border-radius: 8px; font-size: 13px; font-weight: 600; }
 .catalog-tools-menu { position: absolute; right: 0; top: calc(100% + 6px); width: 270px; z-index: 30; padding: 6px; background: white; border: 1px solid var(--tone-border); border-radius: 10px; box-shadow: var(--shadow-md); }
+.add-menu-list { width: 300px; }
+.add-menu-list > button > span { display: grid; gap: 2px; min-width: 0; }
+.add-menu-list > button small { color: var(--tone-muted); font-size: 12px; font-weight: 400; line-height: 1.35; }
 .catalog-tools-menu > button { width: 100%; justify-content: flex-start; text-align: left; border-color: transparent; }
 .product-editor { max-width: 880px; margin-inline: auto; padding: 20px; background: var(--tone-canvas); border: 1px solid var(--tone-border); border-radius: 10px; margin-block: 20px; scroll-margin-top: 24px; }
 .product-editor > h3 { margin-bottom: 4px; font-size: 22px; overflow-wrap: anywhere; }
@@ -1346,7 +1351,7 @@ td button { min-height: 32px; padding: 6px 8px; font-size: 12px; }
   line-height: 1.2;
 }
 .pos-station-btn-tag {
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -1444,7 +1449,7 @@ td button { min-height: 32px; padding: 6px 8px; font-size: 12px; }
 .home-status small { display: block; color: var(--tone-muted); font-size: 13px; }
 .home-status strong { display: block; font-size: 22px; line-height: 1.25; }
 .home-sold { text-align: right; }
-.home-actions { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.home-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(180px, 22%), 1fr)); gap: 12px; }
 .home-action { display: flex; align-items: center; justify-content: flex-start; gap: 14px; min-height: 80px; padding: 14px 16px; border: 1px solid var(--tone-border); border-radius: 14px; background: var(--tone-surface); color: var(--tone-text); text-align: left; cursor: pointer; }
 .home-action:hover:not(:disabled) { border-color: var(--tone-accent); background: var(--tone-accent-soft); }
 .home-action:disabled { opacity: .6; cursor: default; }
@@ -1463,7 +1468,7 @@ td button { min-height: 32px; padding: 6px 8px; font-size: 12px; }
 button.home-alert { cursor: pointer; }
 .home-alert > span { flex: 1; min-width: 0; }
 .home-alert strong { display: block; font-size: 14px; }
-.home-alert small { display: block; overflow: hidden; color: var(--tone-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.home-alert small { display: block; color: var(--tone-muted); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .home-alert.is-good > svg { color: #2e8b57; }
 .home-alert.is-warning { border-left: 5px solid #d9902f; }
 .home-alert.is-warning > svg:first-child { color: #d9902f; }
@@ -1634,15 +1639,59 @@ button.home-alert { cursor: pointer; }
   .account-info { padding: 10px 8px 6px; }
   .sidebar-bottom > .text-button { min-height: 28px; padding-block: 4px; }
 }
-@media (min-width: 961px) {
-  /* El globo y el detalle de conexión se abren dentro del menú, sin ensancharlo. */
-  .app-sidebar { overflow-x: hidden; }
-  .app-sidebar .brand { position: relative; }
-  .app-sidebar .offline-status-indicator { position: static; }
-  .app-sidebar .offline-status-tooltip, .app-sidebar .offline-status-popover { left: 0; right: 0; width: auto; min-width: 0; max-width: none; transform: none !important; white-space: normal; }
-  .app-sidebar .offline-status-tooltip::before { display: none; }
-}
+/* El globo y el detalle de conexión se abren dentro de la cabecera: no ensanchan el menú ni la página del celular. */
+.app-sidebar .brand { position: relative; }
+.app-sidebar .offline-status-indicator { position: static; }
+.app-sidebar .offline-status-tooltip, .app-sidebar .offline-status-popover { left: 0; right: 0; width: auto; min-width: 0; max-width: 340px; transform: none !important; white-space: normal; }
+.app-sidebar .offline-status-tooltip::before { display: none; }
+@media (min-width: 961px) { .app-sidebar { overflow-x: hidden; } }
 /* Los avisos no tapan el carrito ni Cobrar. */
 @media (min-width: 961px) {
   .app-shell ~ .toast-container { top: auto !important; bottom: 20px; right: auto !important; left: 248px; }
 }
+
+/* Tabla de productos: si no entra con textos, los botones quedan en ícono antes que cortarse. */
+@media (min-width: 761px) {
+  .catalog-table-scroll { container: catalog-table / inline-size; }
+  @container catalog-table (max-width: 900px) {
+    .retail-app .catalog-list td, .catalog-table-scroll thead th { padding-inline: 8px; }
+    .catalog-list .product-col { min-width: 150px; }
+    .catalog-list .action-icon-btn { width: 34px; height: 34px; padding: 0; }
+    .catalog-list .action-icon-btn > span { display: none; }
+  }
+}
+/* Tarjetas de Inicio en tableta y celular: ícono y título en un renglón, detalle abajo. */
+@media (max-width: 960px) {
+  .home-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .home-action:not(.is-main) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 8px 10px; min-height: 0; padding: 12px; }
+  .home-action:not(.is-main) .home-action-icon { width: 34px; height: 34px; border-radius: 9px; }
+  .home-action:not(.is-main) .home-action-text { display: contents; }
+  .home-action:not(.is-main) strong { font-size: 14px; }
+  .home-action:not(.is-main) small { grid-column: 1 / -1; }
+  main details > summary { padding-block: 8px; }
+}
+
+/* Tableta: botones del carrito con tamaño para el dedo. */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .cart-item-top .icon-button { min-width: 34px; min-height: 34px; }
+  .quantity-control { height: 38px; }
+  .quantity-control button { width: 34px; height: 34px; min-width: 34px; min-height: 34px; }
+}
+
+/* Tablas de consulta en el celular: cada fila es una tarjeta con sus etiquetas (`data-label`). */
+@media (max-width: 640px) {
+  .stack-table.stack-table, .stack-table > tbody { display: block; min-width: 0; }
+  .stack-table > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack-table > tbody > tr { display: grid; gap: 6px; padding: 12px; border-bottom: 1px solid var(--tone-border); }
+  .stack-table > tbody > tr:last-child { border-bottom: 0; }
+  .stack-table.stack-table > tbody > tr > :is(th, td) { display: block; min-width: 0; padding: 0; border: 0; background: none; color: var(--tone-ink); font-size: 13px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .stack-table.stack-table > tbody > tr > :first-child { font-weight: 600; }
+  .stack-table.stack-table > tbody > tr > [data-label] { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2px 12px; }
+  .stack-table > tbody > tr > [data-label]::before { content: attr(data-label); color: var(--tone-muted); font-weight: 400; }
+  .stack-table > tbody > tr > [data-label] > * { grid-column: 2; }
+  .stack-table.stack-table > tbody > tr > td:empty { display: none; }
+  .stack-table.stack-table > tbody > tr.is-negative > [data-label='Importe'] { color: var(--tone-danger); }
+  :has(> .stack-table) { max-height: none; }
+}
+.replenish-target { display: grid; gap: 6px; margin-block: 12px; }
+.replenish-target select { width: 100%; }

@@ -1,4 +1,4 @@
-.activity-log { display: grid; gap: 12px; }
+.activity-log { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .activity-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .activity-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 14px; }
 .activity-segmented { display: inline-flex; border: 1px solid var(--tone-border); border-radius: 8px; overflow: hidden; }
@@ -10,7 +10,7 @@
 .activity-dates label { display: grid; gap: 4px; font-size: 13px; }
 .activity-dates input { min-height: 38px; }
 .activity-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
-.activity-kinds button { min-height: 32px; padding: 0 12px; border: 1px solid var(--tone-border); border-radius: 999px; background: var(--tone-surface); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.activity-kinds button { min-height: 36px; padding: 0 12px; border: 1px solid var(--tone-border); border-radius: 999px; background: var(--tone-surface); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
 .activity-kinds button.is-active { border-color: var(--tone-accent); background: var(--tone-accent-soft); font-weight: 700; }
 .activity-filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: end; }
 .activity-filters label { display: grid; gap: 6px; flex: 1 1 180px; min-width: 0; }
@@ -21,7 +21,7 @@
 .activity-clear { align-self: center; display: inline-flex; align-items: center; gap: 4px; }
 .activity-count, .activity-empty, .activity-note, .activity-muted { margin: 0; color: var(--tone-muted); font-size: 12px; }
 .activity-table { max-height: 70vh; overflow: auto; border: 1px solid var(--tone-border); border-radius: 8px; background: var(--tone-surface); }
-.activity-table table { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.activity-table table { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; font-size: 13px; }
 .activity-table th, .activity-table td { padding: 7px 10px; border-bottom: 1px solid var(--tone-border); text-align: left; vertical-align: top; }
 .activity-table thead th { position: sticky; top: 0; z-index: 2; background: var(--tone-soft); font-size: 12px; color: var(--tone-muted); }
 .activity-day-row th { position: sticky; top: 33px; z-index: 1; padding: 6px 10px; background: var(--tone-canvas, var(--tone-surface)); font-size: 12px; font-weight: 700; text-transform: capitalize; color: var(--tone-muted); }
@@ -47,3 +47,20 @@
   .activity-segmented button { flex: 1; padding: 0 6px; }
   .activity-actions > button { flex: 1; }
 }
+/* Celular: cada movimiento en su renglón, sin desplazamiento de costado. */
+@media (max-width: 640px) {
+  .activity-kinds button { min-height: 36px; }
+  .activity-table { max-height: none; overflow: visible; }
+  .activity-table table, .activity-table tbody { display: block; min-width: 0; }
+  .activity-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .activity-table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px 12px; border-bottom: 1px solid var(--tone-border); }
+  .activity-table .activity-day-row { padding: 0; }
+  .activity-table tbody tr:not(.activity-day-row) > td { min-width: 0; width: auto; max-width: 100%; padding: 0; border: 0; }
+  .activity-table .activity-day-row th { flex: 1; border: 0; }
+  .activity-table tbody tr:not(.activity-day-row) > :is(.col-what, .col-change) { flex: 1 0 100%; }
+  .activity-table .col-change:has(.activity-muted) { display: none; }
+  .activity-table .col-who, .activity-table .col-branch { color: var(--tone-muted); font-size: 12px; }
+}
+@media (max-width: 400px) { .activity-segmented { flex-wrap: wrap; } .activity-segmented button { flex: 1 1 40%; } }
+.activity-search > span { display: flex; min-width: 0; gap: 8px; }
+.activity-search > span > input { flex: 1; width: 100%; min-width: 0; }

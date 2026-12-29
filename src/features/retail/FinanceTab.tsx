@@ -113,10 +113,10 @@ export function FinanceTab({ storeId, branches, busy, run, active }: { storeId: 
 
     {result && result.branches.length > 1 && <section className="retail-panel finance-panel">
       <h3>Por sucursal</h3>
-      <div className="table-scroll"><table className="finance-table">
+      <div className="table-scroll"><table className="finance-table stack-table">
         <thead><tr><th scope="col">Sucursal</th><th scope="col" className="is-number">Ventas</th><th scope="col" className="is-number">Costo</th><th scope="col" className="is-number">Gastos</th><th scope="col" className="is-number">Quedó</th></tr></thead>
         <tbody>{result.branches.map(row => { const rest = Number(row.sales) - Number(row.cost) - Number(row.expenses); return <tr key={row.branch_id}>
-          <th scope="row">{branchName(row.branch_id)}</th><td className="is-number">{money(Number(row.sales))}</td><td className="is-number">{money(Number(row.cost))}</td><td className="is-number">{money(Number(row.expenses))}</td><td className={`is-number ${rest < 0 ? 'is-negative' : ''}`}><strong>{money(rest)}</strong></td>
+          <th scope="row">{branchName(row.branch_id)}</th><td data-label="Ventas" className="is-number">{money(Number(row.sales))}</td><td data-label="Costo" className="is-number">{money(Number(row.cost))}</td><td data-label="Gastos" className="is-number">{money(Number(row.expenses))}</td><td data-label="Quedó" className={`is-number ${rest < 0 ? 'is-negative' : ''}`}><strong>{money(rest)}</strong></td>
         </tr>; })}</tbody>
       </table></div>
       {result.shared_expenses > 0 && <small>Sin repartir entre sucursales: {money(result.shared_expenses)} de gastos de todo el comercio.</small>}

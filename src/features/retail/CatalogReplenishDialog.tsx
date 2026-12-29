@@ -75,7 +75,7 @@ export function CatalogReplenishDialog({ s }: { s: CatalogEditorState }) {
                   <span>Depósito: <strong>{(replenishCurrent?.depotStock || 0).toLocaleString('es-AR')}</strong></span>
                   <span>Total: <strong>{replenishCurrent?.stock.toLocaleString('es-AR')}</strong></span>
                 </div>
-                {receiving ? <label>Ingresar en<select value={receiveInDepot ? 'depot' : 'salon'} onChange={event => { setReceiveInDepot(event.target.value === 'depot'); setReplenishError(''); }}>
+                {receiving ? <label className="replenish-target">Ingresar en<select value={receiveInDepot ? 'depot' : 'salon'} onChange={event => { setReceiveInDepot(event.target.value === 'depot'); setReplenishError(''); }}>
                   <option value="depot">Depósito</option><option value="salon">Salón</option>
                 </select></label> : <small>{replenishTask === 'to_salon' ? 'Del depósito al salón.' : 'Del salón al depósito.'} El total no cambia. Requiere conexión.</small>}
                 {receiving && receiveInDepot && <small>Ingresa al depósito; no queda disponible para vender hasta reponer el salón. Requiere conexión.</small>}

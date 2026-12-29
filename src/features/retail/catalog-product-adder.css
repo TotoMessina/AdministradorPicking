@@ -40,3 +40,28 @@
   .catalog-adder-filters label, .catalog-adder-filters button, .catalog-adder-bulk label { flex-basis: 100%; }
   .catalog-adder-actions > button { flex: 1 1 auto; }
 }
+/* Celular: cada producto es una tarjeta; la casilla y el nombre arriba, los valores debajo. */
+@media (max-width: 640px) {
+  .catalog-adder-sheet { max-height: none; overflow: visible; }
+  .catalog-adder-sheet table, .catalog-adder-sheet tbody { display: block; min-width: 0; }
+  .catalog-adder-sheet thead { display: block; }
+  .catalog-adder-sheet thead tr { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--tone-border); background: var(--tone-soft); }
+  .catalog-adder-sheet thead th { position: static; height: auto; border: 0; background: none; }
+  .catalog-adder-sheet thead th:not(.col-pick) { display: none; }
+  .catalog-adder-sheet thead tr::after { content: 'Elegir todos'; font-size: 13px; }
+  .catalog-adder-sheet tbody tr { display: grid; grid-template-columns: 24px repeat(2, minmax(0, 1fr)); align-items: end; gap: 6px 10px; padding: 12px; border-bottom: 1px solid var(--tone-border); }
+  .catalog-adder-sheet tbody tr.is-selected { background: var(--tone-accent-soft); }
+  .catalog-adder-sheet.catalog-adder-sheet tbody tr > * { width: auto; min-width: 0; max-width: 100%; height: auto; padding: 0; border: 0; background: none; }
+  .catalog-adder-sheet .col-pick input { width: 20px; min-width: 0; height: 20px; min-height: 0; margin: 0; }
+  .catalog-adder-sheet tbody .col-pick { grid-column: 1; grid-row: 1; align-self: start; }
+  .catalog-adder-sheet tbody th { grid-column: 2 / -1; grid-row: 1; font-weight: 600; }
+  .catalog-adder-sheet tbody :is(.col-code, .col-brand) { color: var(--tone-muted); font-size: 12px; }
+  .catalog-adder-sheet tbody .col-code { grid-column: 2; }
+  .catalog-adder-sheet tbody .catalog-adder-existing { grid-column: 2 / -1; }
+  .catalog-adder-sheet tbody .col-category { grid-column: 2 / -1; }
+  .catalog-adder-sheet tbody .col-markup { grid-column: 3; }
+  .catalog-adder-sheet tbody .col-money[data-label='Costo'] { grid-column: 2; }
+  .catalog-adder-sheet tbody .col-calculated { grid-column: 2 / -1; text-align: left; }
+  .catalog-adder-sheet td[data-label]::before { content: attr(data-label); display: block; color: var(--tone-muted); font-size: 12px; font-weight: 400; }
+  .catalog-adder-sheet td :is(select, input:not([type='checkbox'])) { width: 100%; max-width: none; height: 40px; padding: 0 8px; border: 1px solid var(--tone-border); border-radius: 8px; background: var(--tone-surface); text-align: left; }
+}

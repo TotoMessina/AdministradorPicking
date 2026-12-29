@@ -126,19 +126,19 @@ export function TaxSummary({ storeId, active }: { storeId: string; active: boole
 
     {data && <>
       <h4>IVA</h4>
-      <div className="table-scroll"><table className="finance-table">
+      <div className="table-scroll"><table className="finance-table stack-table">
         <thead><tr><th>Alícuota</th><th className="is-number">Ventas neto</th><th className="is-number">IVA ventas (débito)</th><th className="is-number">Compras neto</th><th className="is-number">IVA compras (crédito)</th></tr></thead>
         <tbody>
           {[...new Set([...data.sales.by_rate, ...data.purchases.by_rate].map(r => r.id))].sort((a, b) => a - b).map(id => {
             const s = data.sales.by_rate.find(r => r.id === id); const p = data.purchases.by_rate.find(r => r.id === id);
             if (!s?.base && !p?.base && !s?.vat && !p?.vat) return null;
             return <tr key={id}><td>{RATE_LABELS[id] || id}</td>
-              <td className="is-number">{money(s?.base || 0)}</td><td className="is-number">{money(s?.vat || 0)}</td>
-              <td className="is-number">{money(p?.base || 0)}</td><td className="is-number">{money(p?.vat || 0)}</td></tr>;
+              <td data-label="Ventas neto" className="is-number">{money(s?.base || 0)}</td><td data-label="IVA ventas" className="is-number">{money(s?.vat || 0)}</td>
+              <td data-label="Compras neto" className="is-number">{money(p?.base || 0)}</td><td data-label="IVA compras" className="is-number">{money(p?.vat || 0)}</td></tr>;
           })}
-          <tr><td>Exento / no gravado</td><td className="is-number">{money(data.sales.exempt)}</td><td /><td className="is-number">{money(data.purchases.untaxed)}</td><td /></tr>
-          <tr><th>Total</th><th className="is-number">{money(sum(data.sales.by_rate, 'base'))}</th><th className="is-number">{money(salesVat)}</th>
-            <th className="is-number">{money(sum(data.purchases.by_rate, 'base'))}</th><th className="is-number">{money(purchaseVat)}</th></tr>
+          <tr><td>Exento / no gravado</td><td data-label="Ventas neto" className="is-number">{money(data.sales.exempt)}</td><td /><td data-label="Compras neto" className="is-number">{money(data.purchases.untaxed)}</td><td /></tr>
+          <tr><th>Total</th><th data-label="Ventas neto" className="is-number">{money(sum(data.sales.by_rate, 'base'))}</th><th data-label="IVA ventas" className="is-number">{money(salesVat)}</th>
+            <th data-label="Compras neto" className="is-number">{money(sum(data.purchases.by_rate, 'base'))}</th><th data-label="IVA compras" className="is-number">{money(purchaseVat)}</th></tr>
         </tbody>
       </table></div>
       <ul>

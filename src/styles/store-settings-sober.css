@@ -136,3 +136,14 @@
 }
 
 .retail-app .settings-workspace.settings-workspace-sober .permission-form fieldset.permission-group { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+
+/* Pestañas parejas en tableta y celular. */
+@media (max-width: 960px) {
+  .retail-app .settings-workspace.settings-workspace-sober > .section-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .retail-app .settings-workspace.settings-workspace-sober > .section-nav > button { flex-direction: row; align-items: center; justify-content: flex-start; padding: 10px; border-color: var(--tone-border); background: var(--tone-surface); }
+  .retail-app .settings-workspace.settings-workspace-sober > .section-nav > button[aria-selected='true'] { border-color: var(--tone-accent); background: var(--tone-accent-soft); }
+}
+@media (max-width: 600px) {
+  .retail-app .settings-workspace.settings-workspace-sober > .section-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.retail-app .settings-workspace.settings-workspace-sober .store-color-hex-input { width: 120px; }

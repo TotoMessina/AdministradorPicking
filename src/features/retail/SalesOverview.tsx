@@ -89,7 +89,7 @@ export function SalesOverview({ storeId, store, branches, registers, shifts, led
         <div><small>Sin comprobante asociado</small><strong>{money(rows.filter(s => !s.invoiceReference).reduce((n, s) => n + saleNet(s), 0))}</strong></div>
       </div>
       <MarginSummary summary={summarizeMargins(rows, products)} />
-      <div className="table-scroll"><table><thead><tr><th>Sucursal</th><th>Cajas activas</th><th>Cajas abiertas</th><th>Ventas del período</th></tr></thead><tbody>{branches.map(b => <Fragment key={b.id}><tr><td>{b.name}</td><td>{registers.filter(r => r.branch_id === b.id && r.active).length}</td><td>{shifts.filter(s => !s.closed_at && registers.some(r => r.id === s.register_id && r.branch_id === b.id)).length}</td><td>{money(rows.filter(s => s.branchId === b.id).reduce((n, s) => n + s.total, 0))}</td></tr><tr><td colSpan={3}>Ventas excluyendo bajo margen · {b.name}</td><td>{money(summarizeMargins(rows.filter(s => s.branchId === b.id), products).standard.revenue)}</td></tr></Fragment>)}</tbody></table></div>
+      <div className="table-scroll"><table className="stack-table"><thead><tr><th>Sucursal</th><th>Cajas activas</th><th>Cajas abiertas</th><th>Ventas del período</th></tr></thead><tbody>{branches.map(b => <Fragment key={b.id}><tr><td>{b.name}</td><td data-label="Cajas activas">{registers.filter(r => r.branch_id === b.id && r.active).length}</td><td data-label="Cajas abiertas">{shifts.filter(s => !s.closed_at && registers.some(r => r.id === s.register_id && r.branch_id === b.id)).length}</td><td data-label="Ventas del período">{money(rows.filter(s => s.branchId === b.id).reduce((n, s) => n + s.total, 0))}</td></tr><tr><td colSpan={3}>Ventas excluyendo bajo margen · {b.name}</td><td data-label="Total">{money(summarizeMargins(rows.filter(s => s.branchId === b.id), products).standard.revenue)}</td></tr></Fragment>)}</tbody></table></div>
       {shifts.some(s => s.closed_at) && (
         <details className="retail-details" style={{ marginTop: '20px', marginBottom: '20px' }}>
           <summary style={{ cursor: 'pointer', fontWeight: 600, padding: '10px 0', fontSize: '15px' }}>
@@ -100,7 +100,7 @@ export function SalesOverview({ storeId, store, branches, registers, shifts, led
               Registro exclusivo de administración: Comparativa de arqueos a ciegas declarados por cajeros contra el efectivo teórico esperado por el sistema.
             </p>
             <div className="table-scroll">
-              <table>
+              <table className="stack-table">
                 <thead>
                   <tr>
                     <th>Fecha de cierre</th>
@@ -121,12 +121,12 @@ export function SalesOverview({ storeId, store, branches, registers, shifts, led
                       return (
                         <tr key={s.id}>
                           <td>{new Date(s.closed_at!).toLocaleString('es-AR')}</td>
-                          <td>
+                          <td data-label="Sucursal / caja">
                             {br?.name || 'Sucursal'} <small>{reg?.name || 'Caja'}</small>
                           </td>
-                          <td>{money(s.expected_cash || 0)}</td>
-                          <td>{money(s.counted_cash || 0)}</td>
-                          <td>
+                          <td data-label="Esperado">{money(s.expected_cash || 0)}</td>
+                          <td data-label="Declarado">{money(s.counted_cash || 0)}</td>
+                          <td data-label="Diferencia">
                             {diff === 0 ? (
                               <span className="diff-badge-exact">$0</span>
                             ) : diff > 0 ? (
@@ -135,7 +135,7 @@ export function SalesOverview({ storeId, store, branches, registers, shifts, led
                               <span className="diff-badge-deficit">{money(diff)}</span>
                             )}
                           </td>
-                          <td>
+                          <td data-label="Resultado">
                             {diff === 0 ? (
                               <strong style={{ color: '#15803d', fontSize: '12px' }}>Exacto</strong>
                             ) : diff > 0 ? (
@@ -200,7 +200,7 @@ export function SalesOverview({ storeId, store, branches, registers, shifts, led
         </div>
       )}
       <p>{visible.length} ventas en la consulta · {money(visible.reduce((n, s) => n + saleNet(s), 0))}</p>
-      <div className="table-scroll"><table><thead><tr><th>Venta</th><th>Sucursal / caja</th><th>Lista / registro</th><th>Total</th><th>Comprobante externo</th></tr></thead><tbody>
+      <div className="table-scroll"><table className="stack-table"><thead><tr><th>Venta</th><th>Sucursal / caja</th><th>Lista / registro</th><th>Total</th><th>Comprobante externo</th></tr></thead><tbody>
         {visible.slice(0, limit).map(s => <tr key={s.id}>
           <td>
             <button className="text-button" onClick={() => onTicket(s)}>{s.ticketNumber}</button>
@@ -224,16 +224,16 @@ export function SalesOverview({ storeId, store, branches, registers, shifts, led
             {canManage && store && <SaleReceptorPicker store={store} sale={s} run={run} busy={busy}
               onBilled={res => setRows(prev => prev.map(r => r.id === s.id ? { ...r, ...res } : r))} />}
           </td>
-          <td>{s.branchName}<small>{s.registerName}</small></td>
-          <td>{s.priceListName}<SaleLedgerControl storeId={storeId} sale={s} ledgers={ledgers} disabled={busy} showHistory={canManage || !!canMoveSale?.(s)} canMove={canMoveSale ? canMoveSale(s) : canManage}
+          <td data-label="Sucursal / caja">{s.branchName}<small>{s.registerName}</small></td>
+          <td data-label="Lista / registro">{s.priceListName}<SaleLedgerControl storeId={storeId} sale={s} ledgers={ledgers} disabled={busy} showHistory={canManage || !!canMoveSale?.(s)} canMove={canMoveSale ? canMoveSale(s) : canManage}
             onMoved={saved => {
               setRows(previous => previous.map(sale => sale.id === saved.id ? { ...sale, ledgerId: saved.ledgerId, ledgerName: saved.ledgerName } : sale));
               onSaleMoved?.(saved);
             }} /></td>
-          <td>{money(saleNet(s))}{!!s.returnedTotal && <small className="sale-amount-original">{money(s.total)}</small>}
+          <td data-label="Total">{money(saleNet(s))}{!!s.returnedTotal && <small className="sale-amount-original">{money(s.total)}</small>}
             <SaleReturn storeId={storeId} sale={s} shiftId={refundShift} canRefund={canRefund} run={run} busy={busy}
               onReturned={saved => setRows(previous => previous.map(row => row.id === saved.id ? { ...row, returnedTotal: saved.returnedTotal, returnStatus: saved.returnStatus } : row))} /></td>
-          <td>{s.invoiceReference || (canAttachInvoice ? <details><summary>Sin comprobante · Asociar</summary><form className="retail-form" onSubmit={e => { e.preventDefault(); const reference = String(new FormData(e.currentTarget).get('reference')); void run(() => retail.attachInvoice(s.id, reference), 'Comprobante asociado'); }}><label>Referencia del comprobante ya emitido<input name="reference" required maxLength={120} placeholder="Tipo, punto de venta y número" /></label><p>Se guarda la referencia y quién la asoció. Esta acción no emite ni valida una factura.</p><button className="secondary-button" disabled={busy}>Asociar comprobante</button></form></details> : 'Sin comprobante asociado')}</td>
+          <td data-label="Comprobante externo">{s.invoiceReference || (canAttachInvoice ? <details><summary>Sin comprobante · Asociar</summary><form className="retail-form" onSubmit={e => { e.preventDefault(); const reference = String(new FormData(e.currentTarget).get('reference')); void run(() => retail.attachInvoice(s.id, reference), 'Comprobante asociado'); }}><label>Referencia del comprobante ya emitido<input name="reference" required maxLength={120} placeholder="Tipo, punto de venta y número" /></label><p>Se guarda la referencia y quién la asoció. Esta acción no emite ni valida una factura.</p><button className="secondary-button" disabled={busy}>Asociar comprobante</button></form></details> : 'Sin comprobante asociado')}</td>
         </tr>)}
         {!visible.length && <tr><td colSpan={5}>No hay ventas para esta consulta.</td></tr>}
       </tbody></table></div>
