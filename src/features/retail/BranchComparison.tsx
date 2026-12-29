@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, Loader2, RefreshCw } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { errorMessage } from './api';
+import { day, periodRange, shiftDay, type Preset } from './reportPeriod';
 import './branch-comparison.css';
 
 interface BranchRow {
@@ -13,29 +14,17 @@ interface Comparison { sales: number; tickets: number; uncosted_sales: number; b
 
 const money = (value: number) => value.toLocaleString('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
 const units = (value: number) => Number(value).toLocaleString('es-AR', { maximumFractionDigits: 1 });
-const zone = 'America/Argentina/Buenos_Aires';
-const day = (date: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
-const shift = (date: string, days: number) => { const value = new Date(`${date}T12:00:00`); value.setDate(value.getDate() + days); return day(value); };
-type Preset = 'today' | 'week' | 'month' | 'last_month' | 'custom';
-function range(preset: Preset, custom: { from: string; to: string }) {
-  const today = day(new Date());
-  if (preset === 'today') return { from: today, to: today };
-  if (preset === 'week') return { from: shift(today, -6), to: today };
-  if (preset === 'month') return { from: `${today.slice(0, 7)}-01`, to: today };
-  if (preset === 'last_month') { const first = `${today.slice(0, 7)}-01`; const end = shift(first, -1); return { from: `${end.slice(0, 7)}-01`, to: end }; }
-  return custom;
-}
 // Con más de esta parte vendida sin costo, la ganancia no es confiable.
 const UNRELIABLE_SHARE = 0.05;
 
 /** Comparación de sucursales calculada en el servidor con el mismo cálculo de Ganancias. */
 export function BranchComparison({ storeId, active }: { storeId: string; active: boolean }) {
   const [preset, setPreset] = useState<Preset>('month');
-  const [custom, setCustom] = useState(() => ({ from: shift(day(new Date()), -29), to: day(new Date()) }));
+  const [custom, setCustom] = useState(() => ({ from: shiftDay(day(new Date()), -29), to: day(new Date()) }));
   const [data, setData] = useState<Comparison | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const period = range(preset, custom);
+  const period = periodRange(preset, custom);
 
   const load = useCallback(async () => {
     if (!period.from || !period.to || period.to < period.from) { setError('Revisá las fechas: «Hasta» no puede ser anterior a «Desde».'); return; }

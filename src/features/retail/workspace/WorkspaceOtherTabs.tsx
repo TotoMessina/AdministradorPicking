@@ -9,6 +9,7 @@ import { CustomersTab } from '../CustomersTab';
 import { PurchaseOrders } from '../PurchaseOrders';
 import { BranchComparison } from '../BranchComparison';
 import { BankReconciliation } from '../BankReconciliation';
+import { SalesReports } from '../SalesReports';
 import { TaxSummary } from '../TaxSummary';
 import type { WorkspaceState } from './useWorkspace';
 
@@ -31,8 +32,9 @@ export function WorkspaceOtherTabs({ state }: { state: WorkspaceState }) {
         canStock={false} canFunds only="money" isAdmin={manager} active={!guiding && tab === 'money'} /></div>}
       {canUseCustomers && <div hidden={tab !== 'customers'}><CustomersTab storeId={store.id} customers={customers} shiftId={canOperate ? shift?.id : undefined} canManage={canManageCustomers} run={run} busy={busy} active={!guiding && tab === 'customers'} onChanged={loadCustomers} /></div>}
       {manager && <div hidden={tab !== 'finance'}>
-        <SectionNav name="finance" label="Vistas de Ganancias" value={financeView} onChange={value => setFinanceView(value as 'month' | 'branches' | 'bank')} disabled={busy} sections={[{ id: 'month', label: 'Este mes' }, { id: 'branches', label: 'Comparar sucursales' }, { id: 'bank', label: 'Para el contador' }]} />
+        <SectionNav name="finance" label="Vistas de Ganancias" value={financeView} onChange={value => setFinanceView(value as 'month' | 'sales' | 'branches' | 'bank')} disabled={busy} sections={[{ id: 'month', label: 'Este mes' }, { id: 'sales', label: 'Qué se vende' }, { id: 'branches', label: 'Comparar sucursales' }, { id: 'bank', label: 'Para el contador' }]} />
         <div hidden={financeView !== 'month'} role="tabpanel" id="finance-panel-month" aria-labelledby="finance-tab-month"><FinanceTab storeId={store.id} branches={branches} busy={busy} run={run} active={!guiding && tab === 'finance' && financeView === 'month'} /></div>
+        <div hidden={financeView !== 'sales'} role="tabpanel" id="finance-panel-sales" aria-labelledby="finance-tab-sales"><SalesReports storeId={store.id} branches={branches} products={products} active={!guiding && tab === 'finance' && financeView === 'sales'} /></div>
         <div hidden={financeView !== 'branches'} role="tabpanel" id="finance-panel-branches" aria-labelledby="finance-tab-branches"><BranchComparison storeId={store.id} active={!guiding && tab === 'finance' && financeView === 'branches'} /></div>
         <div hidden={financeView !== 'bank'} role="tabpanel" id="finance-panel-bank" aria-labelledby="finance-tab-bank"><TaxSummary storeId={store.id} active={!guiding && tab === 'finance' && financeView === 'bank'} /><BankReconciliation storeId={store.id} run={run} busy={busy} active={!guiding && tab === 'finance' && financeView === 'bank'} /></div>
       </div>}

@@ -277,6 +277,18 @@ Para que el backend procese las firmas CMS y solicitudes SOAP con AFIP:
 
 
 
+<a id="que-se-vende"></a>
+
+## Qué se vende
+
+**Ganancias → Qué se vende**, solo para dueños y administradores, muestra tres informes sin IA. Solo consulta: no modifica ventas ni stock. Se elige el período (hasta 92 días) y, con más de una sucursal, cuál mirar.
+
+- **Más vendidos:** unidades, plata vendida y ganancia de cada producto, ordenados por lo que se elija. La ganancia usa el costo guardado en el ticket; si faltó en alguna venta, dice «Falta costo». Un combo figura como combo, a diferencia de Comparar sucursales, que cuenta sus componentes.
+- **Ventas por hora:** plata y cantidad de ventas en cada hora argentina, sumando todos los días del período.
+- **Productos sin movimiento:** los que tienen stock y no se vendieron, ni sueltos ni dentro de un combo, con la plata parada a precio de costo. Puede incluir productos recién cargados.
+
+Lo anulado no cuenta y lo devuelto se resta de la venta original, aunque se devuelva después. «Este mes» lo resta en el mes de la devolución, así que pueden diferir. Las ventas sin sincronizar no aparecen.
+
 <a id="comparar-sucursales"></a>
 
 ## Comparar sucursales

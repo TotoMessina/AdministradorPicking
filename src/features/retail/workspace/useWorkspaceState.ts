@@ -48,7 +48,7 @@ export function useWorkspaceState(ctx: WorkspaceProps) {
   const [branchId, setBranchId] = useState('');
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [ordersFocus, setOrdersFocus] = useState(0);
-  const [financeView, setFinanceView] = useState<'month' | 'branches' | 'bank'>('month');
+  const [financeView, setFinanceView] = useState<'month' | 'sales' | 'branches' | 'bank'>('month');
   useEffect(() => {
     setErrorContext({ storeId: store.id, branchId, screen: tab });
     return () => setErrorContext(null);
