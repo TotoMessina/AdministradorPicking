@@ -24,4 +24,6 @@ export type CatalogEditorProps = {
   /** Cambia cuando Proveedores pide subir una factura; al cerrarla se avisa para volver. */
   invoiceRequest?: number;
   onInvoiceRequestClosed?: () => void;
+  /** Cambia cuando Inicio pide ver los productos vencidos o por vencer. */
+  expiryRequest?: number;
 };

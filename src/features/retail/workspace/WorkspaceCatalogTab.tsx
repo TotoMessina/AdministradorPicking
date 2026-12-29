@@ -9,7 +9,7 @@ import type { WorkspaceState } from './useWorkspace';
 /** Pestaña Productos (completa o delegada). */
 export function WorkspaceCatalogTab({ state }: { state: WorkspaceState }) {
   const {
-    store, role, permissions, tab, setTab, catalogView, setCatalogView, invoiceRequest, invoiceReturn,
+    store, role, permissions, tab, setTab, catalogView, setCatalogView, invoiceRequest, invoiceReturn, expiryRequest,
     guiding, categories, products, branches, branchId, priceLists, priceOverrides, sales, allStoreSales,
     busy, manager, can, canOpenCatalog, managementLocationError, configurationBranches, pendingRemitos,
     run,
@@ -40,7 +40,7 @@ export function WorkspaceCatalogTab({ state }: { state: WorkspaceState }) {
           branches={branches}
           onRefreshRemitos={() => void pendingRemitos.refresh()}
           onReviewedRemito={pendingRemitos.reviewed}
-          invoiceRequest={invoiceRequest}
+          expiryRequest={expiryRequest} invoiceRequest={invoiceRequest}
           onInvoiceRequestClosed={() => setTab(invoiceReturn.current)}
         />
         </div>
@@ -55,7 +55,7 @@ export function WorkspaceCatalogTab({ state }: { state: WorkspaceState }) {
         </section>}
         <CatalogEditor initialBranchId={branchId} store={store} products={products} categories={categories} role={role} run={run} busy={busy}
           active={!guiding && tab === 'catalog' && catalogView === 'products'} allowRestock={can('replenish_stock')} allowPriceEdit={can('edit_prices')} permissions={permissions}
-          pendingRemitos={pendingRemitos.records} pendingRemitoError={pendingRemitos.error} branches={configurationBranches} onRefreshRemitos={() => void pendingRemitos.refresh()} onReviewedRemito={pendingRemitos.reviewed} invoiceRequest={invoiceRequest} onInvoiceRequestClosed={() => setTab(invoiceReturn.current)} />
+          pendingRemitos={pendingRemitos.records} pendingRemitoError={pendingRemitos.error} branches={configurationBranches} onRefreshRemitos={() => void pendingRemitos.refresh()} onReviewedRemito={pendingRemitos.reviewed} expiryRequest={expiryRequest} invoiceRequest={invoiceRequest} onInvoiceRequestClosed={() => setTab(invoiceReturn.current)} />
         </div>
       </div>}
     </>

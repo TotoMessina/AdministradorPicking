@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { AlertTriangle, CheckCircle2, ChevronRight, ClipboardList, UserRound } from 'lucide-react';
+import { expiryText } from './productExpiry';
+import { AlertTriangle, CalendarClock, CheckCircle2, ChevronRight, ClipboardList, UserRound } from 'lucide-react';
 
 export interface HomeAction { id: string; label: string; hint: string; icon: LucideIcon; onClick: () => void; main?: boolean }
 
@@ -26,15 +27,21 @@ function WeekSales({ days }: { days: { label: string; day: string; total: number
 }
 
 /** Primera pantalla: cómo está el comercio y un botón grande por cada tarea diaria. */
-export function HomeTab({ place, cashOpen, sold, week, lowStock, remitos, actions, disabled, onLowStock, onRemitos, debtors = [], onCustomers, sponsored }: {
+export function HomeTab({ place, cashOpen, sold, week, lowStock, remitos, actions, disabled, onLowStock, onRemitos, debtors = [], onCustomers, expiring = [], onExpiring, sponsored }: {
   place: string; cashOpen: boolean; sold: { total: number; tickets: number } | null; week: { label: string; day: string; total: number }[]; lowStock: string[]; remitos: number;
   actions: HomeAction[]; disabled: boolean; onLowStock?: () => void; onRemitos?: () => void;
   debtors?: { id: string; name: string; balance: number }[]; onCustomers?: () => void;
+  /** Vencidos o por vencer con stock, del más urgente al menos urgente. */
+  expiring?: { product: { id: string; name: string }; days: number }[]; onExpiring?: () => void;
   /** Publicidad al final, después de lo que hay que resolver. */
   sponsored?: ReactNode;
 }) {
   const owed = debtors.reduce((sum, debtor) => sum + debtor.balance, 0);
-  const allGood = !lowStock.length && !remitos;
+  const expired = expiring.filter(item => item.days < 0).length;
+  const soon = expiring.length - expired;
+  const expiryTitle = [expired ? `${expired} ${expired === 1 ? 'producto vencido' : 'productos vencidos'}` : '',
+    soon ? `${soon}${expired ? '' : soon === 1 ? ' producto' : ' productos'} por vencer` : ''].filter(Boolean).join(' y ');
+  const allGood = !lowStock.length && !remitos && !expiring.length;
   return <div className="home-tab">
     <section className={`home-status ${cashOpen ? 'is-open' : ''}`} aria-label="Estado del comercio">
       <div><small>{place}</small><strong>{cashOpen ? 'La caja está abierta' : 'La caja está cerrada'}</strong></div>
@@ -52,6 +59,11 @@ export function HomeTab({ place, cashOpen, sold, week, lowStock, remitos, action
     <div className="home-detail">
     <section className="home-alerts" aria-label="Avisos">
       {allGood && <p className="home-alert is-good"><CheckCircle2 size={20} aria-hidden="true" /><span><strong>Todo en orden</strong><small>No hay nada para resolver ahora.</small></span></p>}
+      {expiring.length > 0 && <button type="button" className={`home-alert ${expired ? 'is-danger' : 'is-warning'}`} disabled={disabled || !onExpiring} onClick={onExpiring}>
+        <CalendarClock size={20} aria-hidden="true" />
+        <span><strong>{expiryTitle}</strong><small>{expiring.slice(0, 3).map(({ product, days }) => `${product.name}: ${expiryText(days).toLowerCase()}`).join(' · ')}{expiring.length > 3 ? ` y ${expiring.length - 3} más` : ''}</small></span>
+        {onExpiring && <ChevronRight size={18} aria-hidden="true" />}
+      </button>}
       {lowStock.length > 0 && <button type="button" className="home-alert is-warning" disabled={disabled || !onLowStock} onClick={onLowStock}>
         <AlertTriangle size={20} aria-hidden="true" />
         <span><strong>{lowStock.length === 1 ? 'Queda poco de 1 producto' : `Queda poco de ${lowStock.length} productos`}</strong><small>{lowStock.slice(0, 3).join(', ')}{lowStock.length > 3 ? '…' : ''}</small></span>

@@ -6,7 +6,7 @@ import type { CatalogEditorState } from '../useCatalogEditor';
 export function CatalogToolbar({ s }: { s: CatalogEditorState }) {
   const {
     products, busy, guided, query, setQuery, setPage, stockFilter, setStockFilter, visibleColumns,
-    columnsDetailsRef, handleToggleColumn, handleResetColumns, lowMarginFilter, setLowMarginFilter,
+    columnsDetailsRef, handleToggleColumn, handleResetColumns, lowMarginFilter, setLowMarginFilter, expiryFilter, setExpiryFilter,
     editorTrigger, canEditCatalog, canDelete, setSheet, productEditing, setDeletionHistoryOpen,
     catalogSearch, filtered,
   } = s;
@@ -29,6 +29,7 @@ export function CatalogToolbar({ s }: { s: CatalogEditorState }) {
           <Pencil size={15} /> Editar en planilla{filtered.length < products.length ? ` (${Math.min(filtered.length, 300)})` : ''}</button>}
         <button className="secondary-button" aria-pressed={stockFilter} onClick={() => { setStockFilter(!stockFilter); setPage(1); }}><Filter size={15} />{stockFilter ? 'Mostrando stock bajo' : 'Stock bajo'}</button>
         <button className="secondary-button" aria-pressed={lowMarginFilter} onClick={() => { setLowMarginFilter(!lowMarginFilter); setPage(1); }}><Filter size={15} />{lowMarginFilter ? 'Mostrando bajo margen' : 'Bajo margen'}</button>
+        <button className="secondary-button" aria-pressed={expiryFilter} title="Con stock, vencidos o que vencen en los próximos 30 días" onClick={() => { setExpiryFilter(!expiryFilter); setPage(1); }}><Filter size={15} />{expiryFilter ? 'Mostrando por vencer' : 'Por vencer'}</button>
         {canDelete && <button type="button" className="secondary-button" disabled={busy} title="Ver productos eliminados" onClick={event => { editorTrigger.current = event.currentTarget; setDeletionHistoryOpen(true); }}><Trash2 size={13} aria-hidden="true" /><span>Eliminados</span></button>}
         <details className="catalog-columns-picker" ref={columnsDetailsRef} data-dropdown data-dropdown-keep-open>
           <summary className="secondary-button" title="Configurar columnas visibles en la tabla">

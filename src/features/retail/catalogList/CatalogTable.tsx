@@ -4,6 +4,7 @@ import { StockBadge } from '../StockBadge';
 import { hasOwnEmoji } from '../../../components/pos/posHelpers';
 import { DollarSign, Pencil, PackagePlus, Layers, Trash2, TrendingUp } from 'lucide-react';
 import { unitsPerPack } from '../../../services/inventoryUnits';
+import { ExpiryCell } from './ExpiryCell';
 import { CATALOG_COLUMNS } from '../catalogEditorShared';
 import type { CatalogEditorState } from '../useCatalogEditor';
 
@@ -13,12 +14,14 @@ export function CatalogTable({ s }: { s: CatalogEditorState }) {
     store, products, busy, allowPriceEdit, operationBranch, unitsHere, tableScrollRef, visibleColumns,
     editorTrigger, canEditCatalog, canRestock, canCompose, canDelete, canSeeHistory, openHistory,
     setSheet, setDeletionTarget, setPriceTarget, setCompositionTarget, setNewCompositionProduct,
-    replenishTrigger, startReplenish, filtered, paginatedProducts,
+    replenishTrigger, startReplenish, filtered, paginatedProducts, expiryFilter, query, stockFilter, lowMarginFilter, run,
   } = s;
+  // Al revisar vencimientos la columna se ve siempre, aunque esté oculta en «Columnas».
+  const showExpiry = expiryFilter || visibleColumns.expiry;
   return (
     <>
       <div className="table-scroll catalog-table-scroll" ref={tableScrollRef}>
-        <table>
+        <table className={expiryFilter ? 'is-expiry-review' : undefined}>
           <thead>
             <tr>
               {visibleColumns.product && <th className="th-product">Producto</th>}
@@ -31,7 +34,7 @@ export function CatalogTable({ s }: { s: CatalogEditorState }) {
               {visibleColumns.margin && <th className="th-margin">% Rentabilidad</th>}
               {visibleColumns.stock && <th className="th-stock">{store.depot_enabled ? 'Stock total' : 'Stock'}</th>}
               {visibleColumns.minStock && <th className="th-minstock">Avisar con</th>}
-              {visibleColumns.expiry && <th className="th-expiry">Vencimiento</th>}
+              {showExpiry && <th className="th-expiry">Vencimiento</th>}
               <th className="th-actions">Acciones</th>
             </tr>
           </thead>
@@ -140,9 +143,9 @@ export function CatalogTable({ s }: { s: CatalogEditorState }) {
                       {typeof p.minStock === 'number' ? p.minStock : '—'}
                     </td>
                   )}
-                  {visibleColumns.expiry && (
+                  {showExpiry && (
                     <td data-label="Vencimiento" className="expiry-col">
-                      {p.expiry_date ? p.expiry_date : <span className="text-muted">—</span>}
+                      <ExpiryCell storeId={store.id} product={p} run={run} busy={busy} editable={expiryFilter && canEditCatalog && !hasComposition(p)} />
                     </td>
                   )}
                 <td className="actions-col">
@@ -214,8 +217,10 @@ export function CatalogTable({ s }: { s: CatalogEditorState }) {
           })}
             {!filtered.length && (
               <tr>
-                <td colSpan={CATALOG_COLUMNS.filter(c => visibleColumns[c.id]).length + 1} className="table-empty">
-                  {products.length
+                <td colSpan={CATALOG_COLUMNS.filter(c => c.id === 'expiry' ? showExpiry : visibleColumns[c.id]).length + 1} className="table-empty">
+                  {expiryFilter && !query.trim() && !stockFilter && !lowMarginFilter
+                    ? "No hay productos con stock vencidos ni por vencer en 30 días. La fecha se carga en Editar → Más datos."
+                    : products.length
                     ? "No hay coincidencias."
                     : "Agregá tu primer producto para empezar a vender."}
                 </td>

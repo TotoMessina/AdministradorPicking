@@ -28,6 +28,7 @@ export function useCatalogEditorState(props: CatalogEditorProps) {
   permissions = [],
   invoiceRequest = 0,
   onInvoiceRequestClosed,
+  expiryRequest = 0,
 } = props;
   const { notify } = useToast();
   const [editing, setEditing] = useState<Product | null>(null);
@@ -94,6 +95,13 @@ export function useCatalogEditorState(props: CatalogEditorProps) {
     tableScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   }, [page]);
   const [lowMarginFilter, setLowMarginFilter] = useState(false);
+  const [expiryFilter, setExpiryFilter] = useState(false);
+  const seenExpiryRequest = useRef(expiryRequest);
+  useEffect(() => {
+    if (expiryRequest === seenExpiryRequest.current) return;
+    seenExpiryRequest.current = expiryRequest;
+    setExpiryFilter(true); setStockFilter(false); setLowMarginFilter(false); setQuery(''); setPage(1);
+  }, [expiryRequest]);
   const editorTrigger = useRef<HTMLElement | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const csvTitleId = useId();
@@ -196,5 +204,5 @@ export function useCatalogEditorState(props: CatalogEditorProps) {
   const closePriceEditor = () => { setPriceTarget(null); requestAnimationFrame(() => editorTrigger.current?.focus()); };
   const restockRequest = useRef({ signature: '', id: '', at: '' });
 
-  return { store, categories, products, run, busy, allSales, role, pendingRemitos, pendingRemitoError, branches, initialBranchId, onRefreshRemitos, onReviewedRemito, guided, active, allowRestock, allowPriceEdit, permissions, invoiceRequest, onInvoiceRequestClosed, notify, editing, setEditing, stockBranchId, setStockBranchId, operationBranch, branchUnits, unitsHere, adding, setAdding, query, setQuery, page, setPage, pageSize, setPageSize, stockFilter, setStockFilter, tableScrollRef, visibleColumns, setVisibleColumns, columnsDetailsRef, handleToggleColumn, handleResetColumns, lowMarginFilter, setLowMarginFilter, editorTrigger, panelRef, csvTitleId, storeRounding, isBulkPriceModalOpen, setIsBulkPriceModalOpen, bulkFilterCategory, setBulkFilterCategory, bulkFilterBrand, setBulkFilterBrand, bulkFilterSupplier, setBulkFilterSupplier, bulkFilterSelectedTags, setBulkFilterSelectedTags, bulkAdjustMode, setBulkAdjustMode, bulkAdjustValue, setBulkAdjustValue, bulkRoundMultiple, setBulkRoundMultiple, costBulk, bulkMarkupMode, setBulkMarkupMode, bulkMarkupValue, setBulkMarkupValue, bulkRounding, setBulkRounding, bulkIsUpdating, setBulkIsUpdating, bulkProgress, setBulkProgress, isInvoiceModalOpen, setIsInvoiceModalOpen, seenInvoiceRequest, invoiceFromSuppliers, canEditCatalog, isManager, can, canRestock, canCompose, canDelete, newCompositeOpen, setNewCompositeOpen, catalogAddOpen, setCatalogAddOpen, historyTarget, setHistoryTarget, evolutionOpen, setEvolutionOpen, evolutionTrigger, closeEvolution, historyTrigger, canSeeHistory, openHistory, closeHistory, sheet, setSheet, productEditing, closeCatalogAdd, closeNewComposite, deletionTarget, setDeletionTarget, deletionHistoryOpen, setDeletionHistoryOpen, deletionEditing, catalogSearch, closeDeletion, priceTarget, setPriceTarget, compositionTarget, setCompositionTarget, newCompositionProduct, setNewCompositionProduct, compositionEditing, closeCompositionEditor, priceEditing, closePriceEditor, restockRequest };
+  return { store, categories, products, run, busy, allSales, role, pendingRemitos, pendingRemitoError, branches, initialBranchId, onRefreshRemitos, onReviewedRemito, guided, active, allowRestock, allowPriceEdit, permissions, invoiceRequest, onInvoiceRequestClosed, notify, editing, setEditing, stockBranchId, setStockBranchId, operationBranch, branchUnits, unitsHere, adding, setAdding, query, setQuery, page, setPage, pageSize, setPageSize, stockFilter, setStockFilter, tableScrollRef, visibleColumns, setVisibleColumns, columnsDetailsRef, handleToggleColumn, handleResetColumns, lowMarginFilter, setLowMarginFilter, expiryFilter, setExpiryFilter, editorTrigger, panelRef, csvTitleId, storeRounding, isBulkPriceModalOpen, setIsBulkPriceModalOpen, bulkFilterCategory, setBulkFilterCategory, bulkFilterBrand, setBulkFilterBrand, bulkFilterSupplier, setBulkFilterSupplier, bulkFilterSelectedTags, setBulkFilterSelectedTags, bulkAdjustMode, setBulkAdjustMode, bulkAdjustValue, setBulkAdjustValue, bulkRoundMultiple, setBulkRoundMultiple, costBulk, bulkMarkupMode, setBulkMarkupMode, bulkMarkupValue, setBulkMarkupValue, bulkRounding, setBulkRounding, bulkIsUpdating, setBulkIsUpdating, bulkProgress, setBulkProgress, isInvoiceModalOpen, setIsInvoiceModalOpen, seenInvoiceRequest, invoiceFromSuppliers, canEditCatalog, isManager, can, canRestock, canCompose, canDelete, newCompositeOpen, setNewCompositeOpen, catalogAddOpen, setCatalogAddOpen, historyTarget, setHistoryTarget, evolutionOpen, setEvolutionOpen, evolutionTrigger, closeEvolution, historyTrigger, canSeeHistory, openHistory, closeHistory, sheet, setSheet, productEditing, closeCatalogAdd, closeNewComposite, deletionTarget, setDeletionTarget, deletionHistoryOpen, setDeletionHistoryOpen, deletionEditing, catalogSearch, closeDeletion, priceTarget, setPriceTarget, compositionTarget, setCompositionTarget, newCompositionProduct, setNewCompositionProduct, compositionEditing, closeCompositionEditor, priceEditing, closePriceEditor, restockRequest };
 }

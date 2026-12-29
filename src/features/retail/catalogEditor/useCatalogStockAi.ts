@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { hasComposition } from '../../../services/productComposition';
+import { argentineToday, expiringProducts } from '../productExpiry';
 import { groqChat } from '../../../services/groqService';
 import type { CatalogEditorProps } from './catalogEditorProps';
 import type { useCatalogEditorState } from './useCatalogEditorState';
@@ -9,7 +10,7 @@ import type { useCatalogReplenish } from './useCatalogReplenish';
 /** Análisis de stock crítico con IA, filtro y paginación de la lista. */
 export function useCatalogStockAi(ctx: CatalogEditorProps & ReturnType<typeof useCatalogEditorState> & ReturnType<typeof useCatalogBulkPrice> & ReturnType<typeof useCatalogReplenish>) {
   const {
-    store, products, allSales, operationBranch, unitsHere, query, page, pageSize, stockFilter,
+    store, products, allSales, operationBranch, unitsHere, query, page, pageSize, stockFilter, expiryFilter,
     lowMarginFilter,
   } = ctx;
   // Feature: AI Stock Analysis states and handlers
@@ -115,12 +116,14 @@ Respetá estrictamente el formato de salida solicitado con la etiqueta de urgenc
     }
   };
 
+  const today = argentineToday();
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return products.filter((p) => (!stockFilter || unitsHere(p) <= p.minStock) && (!lowMarginFilter || p.margin_group === 'low_margin') &&
+    const rows = expiryFilter ? expiringProducts(products, today).map(item => item.product) : products;
+    return rows.filter((p) => (!stockFilter || unitsHere(p) <= p.minStock) && (!lowMarginFilter || p.margin_group === 'low_margin') &&
       (!q || (p.name + " " + p.code + " " + p.category + " " + (p.display_code || "") + " " + (p.pack_code || "")).toLowerCase().includes(q)),
     );
-  }, [products, stockFilter, lowMarginFilter, query, unitsHere]);
+  }, [products, stockFilter, lowMarginFilter, expiryFilter, today, query, unitsHere]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(Math.max(1, page), totalPages);

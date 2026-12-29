@@ -8,6 +8,7 @@ import { catalogPermissions, settingsPermissions, type Permission } from '../per
 import { hasComposition, productsAtBranch, stockForSale } from '../../../services/productComposition';
 import { useBranchPriceList } from '../useBranchPriceList';
 import { usePendingReplenishments } from '../usePendingReplenishments';
+import { argentineToday, expiringProducts } from '../productExpiry';
 import { saleNet } from '../SaleReturn';
 import type { Customer } from '../api';
 import type { WorkspaceProps } from './useWorkspace';
@@ -16,7 +17,7 @@ import type { useWorkspaceState } from './useWorkspaceState';
 /** Permisos, caja y lista de la venta, y accesos de Inicio. */
 export function useWorkspaceAccess(ctx: WorkspaceProps & ReturnType<typeof useWorkspaceState>) {
   const {
-    session, store, notify, role, permissions, tab, setTab, cashView, setCashView, setCatalogView,
+    session, store, notify, role, permissions, tab, setTab, cashView, setCashView, setCatalogView, setExpiryRequest,
     uploadInvoice, categories, products, registers, availability, branches, branchId, customers,
     setCustomers, setOrdersFocus, priceLists, ledgers, ledgerId, setLedgerId, automaticLedger,
     ledgerSnapshot, registerId, shifts, sales, allStoreSales, cart, loading, busy,
@@ -69,6 +70,8 @@ export function useWorkspaceAccess(ctx: WorkspaceProps & ReturnType<typeof useWo
   const lowStock = useMemo(() => productsAtBranch(products, store.branch_inventory_enabled ? branchId : undefined)
     .filter(product => !hasComposition(product) && product.code !== 'MANUAL' && stockForSale(product) <= product.minStock)
     .map(product => product.name), [products, store.branch_inventory_enabled, branchId]);
+  const today = argentineToday();
+  const expiring = useMemo(() => expiringProducts(products, today), [products, today]);
   const soldToday = useMemo(() => {
     if (!manager) return null;
     const today = new Date().toDateString();
@@ -86,6 +89,7 @@ export function useWorkspaceAccess(ctx: WorkspaceProps & ReturnType<typeof useWo
     });
   }, [manager, allStoreSales, sales]);
   const goToProducts = () => { setCatalogView('products'); setTab('catalog'); };
+  const goToExpiring = () => { goToProducts(); setExpiryRequest(value => value + 1); };
   const homeActions: HomeAction[] = [
     ...(can('sell') ? [{ id: 'sell', label: 'Vender', hint: cart.length ? 'Tenés una venta sin cobrar' : canOperate ? 'Buscá el producto y cobrá' : 'Primero abrís la caja', icon: ShoppingBag, main: true, onClick: () => setTab('pos') }] : []),
     { id: 'cash', label: 'Caja', hint: canOperate ? 'Contar la plata y cerrar' : 'Abrir o ver la caja', icon: Wallet, onClick: () => { setCashView('shift'); setTab('cash'); } },
@@ -121,5 +125,5 @@ export function useWorkspaceAccess(ctx: WorkspaceProps & ReturnType<typeof useWo
       if (ledgerId && !automaticLedger) notify('info', `El registro anterior ya no está disponible. La próxima venta usará ${next.name}.`);
     }
   }, [loading, busy, cart.length, ledgers, ledgerId, automaticLedger, notify]);
-  return { shift, register, occupiedByOther, manager, can, canReviewSales, canOpenCatalog, canOpenSettings, canOpenSuppliers, canUseCustomers, canUseMoney, canManageCustomers, loadCustomers, customersRef, debtors, managementLocations, setManagementLocations, managementLocationError, setManagementLocationError, configurationBranches, configurationRegisters, pendingRemitos, branchPricing, priceListId, branchRegisters, saleLists, saleLedgers, priceListName, routingLedgers, ledgerForPayment, ledgerName, hasPrimaryList, canChooseList, canChooseLedger, mobileTabs, canOperate, openableRegister, lowStock, soldToday, soldWeek, goToProducts, homeActions, previousPricing };
+  return { shift, register, occupiedByOther, manager, can, canReviewSales, canOpenCatalog, canOpenSettings, canOpenSuppliers, canUseCustomers, canUseMoney, canManageCustomers, loadCustomers, customersRef, debtors, managementLocations, setManagementLocations, managementLocationError, setManagementLocationError, configurationBranches, configurationRegisters, pendingRemitos, branchPricing, priceListId, branchRegisters, saleLists, saleLedgers, priceListName, routingLedgers, ledgerForPayment, ledgerName, hasPrimaryList, canChooseList, canChooseLedger, mobileTabs, canOperate, openableRegister, lowStock, expiring, soldToday, soldWeek, goToProducts, goToExpiring, homeActions, previousPricing };
 }

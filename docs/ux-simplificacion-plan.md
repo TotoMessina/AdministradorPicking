@@ -12,7 +12,7 @@ Cada pantalla muestra una tarea: al crear una transferencia se ocultan mapa, sal
 
 | Tarea | Ubicación principal | Criterio vigente |
 | --- | --- | --- |
-| Empezar el día | Inicio | Primera pantalla: estado de la caja, botones grandes según permisos (Vender, Caja, Recibir mercadería, Pasar mercadería, Pagar a proveedores) y avisos de poco stock y remitos. «Vendido hoy» solo para administración. Vender abre la caja en el mismo lugar. |
+| Empezar el día | Inicio | Primera pantalla: estado de la caja, botones grandes según permisos (Vender, Caja, Recibir mercadería, Pasar mercadería, Pagar a proveedores) y avisos de vencimientos, poco stock y remitos. «Vendido hoy» solo para administración. Vender abre la caja en el mismo lugar. |
 | Vender | Vender | Búsqueda/lector y productos; carrito; total y cobro. Cobrar tiene prioridad con venta válida. |
 | Publicidad | Inicio (al final), Proveedores → pedidos y alta desde el catálogo global | Siempre marcada «Publicidad», en línea y debajo de lo que hay que resolver. Nunca en Vender, caja ni arqueo. Inicio solo para dueños y administradores. Los planes «sin publicidad» no la ven. Se administra desde el panel de plataforma. |
 | Comenzar sin turno | Vender → Abrir turno | Llegada directa a la caja correspondiente con contexto; confirmar efectivo, sin apertura automática. |

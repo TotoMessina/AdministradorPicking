@@ -11,6 +11,7 @@ Guía vigente consolidada. Los nombres de migraciones indican dependencias, no e
 - [Métricas de margen](#metricas-de-margen)
 - [Categorías](#categorias)
 - [Contar stock](#conteo-fisico)
+- [Avisos de vencimiento](#avisos-de-vencimiento)
 - [Eliminar y restaurar](#eliminar-y-restaurar)
 - [Alta desde el catálogo global](#alta-desde-catalogo-global)
 - [Historial de precios](#historial-de-precios)
@@ -403,6 +404,17 @@ En http://localhost:3001/, con un comercio de pruebas y la migración aplicada. 
 8. **Celular:** probar la planilla y los botones.
 
 
+
+<a id="avisos-de-vencimiento"></a>
+
+## Avisos de vencimiento
+
+**Inicio** avisa cuando hay productos con stock vencidos o que vencen en los próximos 30 días. El aviso lo ve todo el equipo; quien tiene acceso a Productos lo toca y abre la lista con el filtro **Por vencer**, del más urgente al menos urgente. El filtro también está en la barra de Productos.
+
+- La fecha se carga en la planilla (**Editar → Más datos → Vencimiento**). Con el filtro **Por vencer** puesto, quien administra productos la corrige o la quita en la misma fila. Necesita conexión.
+- Hay **una sola fecha por producto**, sin lotes: conviene cargar la de la mercadería que vence primero y actualizarla cuando esa se termina. Reponer no la cambia.
+- Cuenta el stock total del comercio, con depósito y todas las sucursales. Sin stock no avisa. Los combos no avisan; sí sus componentes.
+- Es solo un aviso: no bloquea la venta ni descuenta stock. Lo que se tira se registra en **Contar stock**, con motivo Vencido.
 
 ## Eliminar y restaurar
 

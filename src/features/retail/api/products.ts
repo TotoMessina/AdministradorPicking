@@ -171,6 +171,13 @@ export const productsApi = {
         .single(),
     );
   },
+  /** Cambia solo el vencimiento. No pisa una fecha que otra persona cambió mientras tanto. */
+  async saveProductExpiry(store: string, id: string, expiry: string | null, expected: string | null) {
+    const update = supabase.from('retail_products').update({ expiry_date: expiry }).eq('store_id', store).eq('id', id).eq('active', true);
+    const saved = await result<{ id: string } | null>((expected ? update.eq('expiry_date', expected) : update.is('expiry_date', null)).select('id').maybeSingle());
+    if (!saved) throw new Error('El vencimiento de este producto cambió en otro dispositivo o ya no podés editarlo. Actualizá los datos y volvé a intentar.');
+    return saved;
+  },
   async createCompositeProduct(store: string, request: string, data: { name: string; code: string; price: number; sale_markup?: number | null; categoryId: string; components: StockComponent[] }) {
     if (data.sale_markup != null) {
       const primary = await result<{ id: string } | null>(supabase.from('retail_price_lists').select('id').eq('store_id', store).eq('is_primary', true).maybeSingle());

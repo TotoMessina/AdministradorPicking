@@ -27,7 +27,7 @@ export function Workspace(props: WorkspaceProps) {
     branches, branchId, setBranchId, branchSelection, ledgers, setRegisterId, shifts, sales, lastSale,
     allStoreSales, movements, cart, posMobileView, ticket, setTicket, isAiOpen, setIsAiOpen, loading,
     busy, error, shift, register, occupiedByOther, manager, can, canOpenCatalog, canUseCustomers,
-    debtors, pendingRemitos, branchPricing, canOperate, lowStock, soldToday, soldWeek, goToProducts,
+    debtors, pendingRemitos, branchPricing, canOperate, lowStock, expiring, soldToday, soldWeek, goToProducts, goToExpiring,
     homeActions, run, showTicket, handleSaleLedgerChange, refreshAll,
   } = state;
   return (
@@ -114,6 +114,7 @@ export function Workspace(props: WorkspaceProps) {
               <HomeTab place={[branches.find(branch => branch.id === branchId)?.name, register?.name].filter(Boolean).join(' · ') || store.name} cashOpen={!!shift} sold={soldToday} week={soldWeek} lowStock={lowStock}
                 remitos={can('review_remitos') ? pendingRemitos.records.length : 0} actions={homeActions} disabled={busy || guiding}
                 onLowStock={canOpenCatalog ? goToProducts : undefined} onRemitos={canOpenCatalog ? () => { goToProducts(); setTimeout(() => document.getElementById('pending-remitos')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 250); } : undefined}
+                expiring={expiring} onExpiring={canOpenCatalog ? goToExpiring : undefined}
                 debtors={canUseCustomers ? debtors : []} onCustomers={canUseCustomers ? () => setTab('customers') : undefined}
                 sponsored={manager ? <SponsoredCard storeId={store.id} enabled={tab === 'home' && !guiding} /> : undefined} />
             </div>
