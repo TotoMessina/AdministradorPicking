@@ -664,3 +664,18 @@ Pasos, en este orden (no se ejecutaron desde este repositorio):
 
 - Agrega `'Link'` a las restricciones CHECK que listan medios de pago (ventas, registros de ventas, movimientos de clientes, liquidaciones y cuentas) y a las listas escritas en las funciones vigentes (cobro, sincronización, devoluciones, fiado, registros, conciliación y cuentas). Lo hace sobre la definición actual de cada una, reemplazando solo esas listas exactas; el resto de cada función no cambia. Al aplicarla informa cuántas funciones actualizó.
 - Link se comporta como QR o transferencia: no es efectivo, no toca la caja, se concilia aparte y puede asignarse a una cuenta.
+
+## Altas rechazadas por el control de límites de plan
+
+**Aplicada el 28/12/2026** (confirmado por el responsable: 101 migraciones): [202612280001_plan_limits_active_field.sql](supabase/migrations/202612280001_plan_limits_active_field.sql), después de `202611190001_tax_summary.sql`. Usar el paquete de `supabase/updates/`.
+
+- Corrige `retail_private.enforce_plan_limits` (202611060004): leía `new.active` en sucursales, personas e invitaciones, que no tienen ese campo. Crear un comercio o sumar cualquiera de ellas fallaba con «record "new" has no field "active"». Solo cambia esa función; no modifica datos, permisos, límites ni mensajes.
+
+## Migraciones aplicadas a mano después del 28/10 sin registrar
+
+Consulta del responsable el 28/12/2026: el historial tiene 46 migraciones, hasta `202610280004_permanent_product_deletion.sql`, pero existen objetos de pasos posteriores (hasta `202611180001`). Los paquetes individuales se rechazan con «Falta registrar la migración anterior» y no cambian nada. **No insertar historial a mano ni ampliar el baseline.**
+
+- [check_unregistered_migrations.sql](supabase/maintenance/check_unregistered_migrations.sql) es de solo lectura: compara estructura, permisos y pasos de datos con lo que deja cada migración, hasta `202612280001`. Informa pasos incompletos; no adopta nada.
+- Resultado del 28/12/2026: todo coincide salvo `202611060008_delete_campaigns_and_notices.sql` (ausente) y `202612280001` (nueva). Las tablas de `retail_private` tienen RLS activado de más; no afecta, porque solo acceden funciones `security definer` del dueño.
+- **Aplicado el 28/12/2026** (confirmado por el responsable: 100 migraciones): [adopt_unregistered_migrations_20261228.sql](supabase/maintenance/adopt_unregistered_migrations_20261228.sql). Vuelve a comparar todo en una transacción y se detiene sin cambios ante cualquier diferencia; aplica `202611060008` y registra las otras 53 como `adopted`. No hace falta repetirlo.
+- Después se aplicó `202612280001` y el historial quedó en 101, completo. Las migraciones nuevas se aplican con su paquete de `supabase/updates/`, sin pegar el SQL suelto de `migrations/`. Los «Pendiente de aplicar» anteriores a esta fecha en este documento ya están aplicados.

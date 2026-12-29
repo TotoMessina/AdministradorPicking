@@ -1,4 +1,4 @@
--- AdministradorKiosco: actualización individual 38/98.
+-- AdministradorKiosco: actualización individual 38/101.
 -- Generado: node scripts/generate-schema.mjs --individual-updates. NO editar.
 -- Fuente: migrations/202610270001_store_billing_credentials.sql; SHA-256 5c5d202e9b94464428e5417696fbc782491a023ad726f772b5693436ba16b9cb.
 -- Requiere historial conciliado y TODAS las migraciones anteriores registradas.
@@ -498,7 +498,22 @@ declare
  {
   "ordinal": 98,
   "filename": "202611100004_operational_push_notifications.sql",
-  "sha256": "c7b807f7a2c473693de5db7627a348572a19c997b5458e1019e1d755f95fef17"
+  "sha256": "d7e62d5b032e97f2a8cea44913eff320d257de0bc971a3ccd23d08619e6b522f"
+ },
+ {
+  "ordinal": 99,
+  "filename": "202611180001_billing_vat_caea_ticket.sql",
+  "sha256": "f130bafdc4970bcb597aa4bb0444eb3beeab40048d9100bb42d82d7869ccfe0d"
+ },
+ {
+  "ordinal": 100,
+  "filename": "202611190001_tax_summary.sql",
+  "sha256": "73e17ad451585ced8bfce8caddae44483f2ef7e3cb52f6e03b150033af9e3ec0"
+ },
+ {
+  "ordinal": 101,
+  "filename": "202612280001_plan_limits_active_field.sql",
+  "sha256": "54d5803c9d4e69c9a6ca48ac952f122a669e7ba133558e8b7986d37e2fedf222"
  }
 ]
 $retail_schema_manifest_json$::jsonb;

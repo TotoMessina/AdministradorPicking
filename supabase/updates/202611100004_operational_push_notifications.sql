@@ -1,6 +1,6 @@
--- AdministradorKiosco: actualización individual 98/98.
+-- AdministradorKiosco: actualización individual 98/101.
 -- Generado: node scripts/generate-schema.mjs --individual-updates. NO editar.
--- Fuente: migrations/202611100004_operational_push_notifications.sql; SHA-256 c7b807f7a2c473693de5db7627a348572a19c997b5458e1019e1d755f95fef17.
+-- Fuente: migrations/202611100004_operational_push_notifications.sql; SHA-256 d7e62d5b032e97f2a8cea44913eff320d257de0bc971a3ccd23d08619e6b522f.
 -- Requiere historial conciliado y TODAS las migraciones anteriores registradas.
 -- Ejecutar este archivo COMPLETO en el proyecto correcto, de a uno y en orden.
 -- Un DO atómico: sin tablas temporales; registra solo si termina correctamente.
@@ -498,7 +498,22 @@ declare
  {
   "ordinal": 98,
   "filename": "202611100004_operational_push_notifications.sql",
-  "sha256": "c7b807f7a2c473693de5db7627a348572a19c997b5458e1019e1d755f95fef17"
+  "sha256": "d7e62d5b032e97f2a8cea44913eff320d257de0bc971a3ccd23d08619e6b522f"
+ },
+ {
+  "ordinal": 99,
+  "filename": "202611180001_billing_vat_caea_ticket.sql",
+  "sha256": "f130bafdc4970bcb597aa4bb0444eb3beeab40048d9100bb42d82d7869ccfe0d"
+ },
+ {
+  "ordinal": 100,
+  "filename": "202611190001_tax_summary.sql",
+  "sha256": "73e17ad451585ced8bfce8caddae44483f2ef7e3cb52f6e03b150033af9e3ec0"
+ },
+ {
+  "ordinal": 101,
+  "filename": "202612280001_plan_limits_active_field.sql",
+  "sha256": "54d5803c9d4e69c9a6ca48ac952f122a669e7ba133558e8b7986d37e2fedf222"
  }
 ]
 $retail_schema_manifest_json$::jsonb;
@@ -535,7 +550,7 @@ begin
  end if;
  begin
   raise notice 'Aplicando 202611100004_operational_push_notifications.sql';
-  execute replace($retail_source_c7b807f7a2c47369$
+  execute replace($retail_source_d7e62d5b032e97f2$
 -- Columnas de preferencias en retail_push_subscriptions
 alter table public.retail_push_subscriptions
  add column if not exists shift_opened boolean not null default true,
@@ -800,9 +815,9 @@ begin
 end $$;
 
 notify pgrst, 'reload schema';
-$retail_source_c7b807f7a2c47369$,chr(13)||chr(10),chr(10));
+$retail_source_d7e62d5b032e97f2$,chr(13)||chr(10),chr(10));
   insert into retail_private.schema_migrations(filename,sha256,origin)
-   values('202611100004_operational_push_notifications.sql','c7b807f7a2c473693de5db7627a348572a19c997b5458e1019e1d755f95fef17','schema');
+   values('202611100004_operational_push_notifications.sql','d7e62d5b032e97f2a8cea44913eff320d257de0bc971a3ccd23d08619e6b522f','schema');
  end;
  perform pg_notify('pgrst','reload schema');
 end;
