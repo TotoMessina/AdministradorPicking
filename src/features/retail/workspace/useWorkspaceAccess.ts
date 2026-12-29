@@ -94,7 +94,7 @@ export function useWorkspaceAccess(ctx: WorkspaceProps & ReturnType<typeof useWo
     ...(can('manage_transfers') ? [{ id: 'transfer', label: 'Pasar mercadería', hint: 'De un local a otro', icon: ArrowLeftRight, onClick: () => { setCatalogView('transfers'); setTab('catalog'); } }] : []),
     ...(can('manage_supplier_accounts') ? [{ id: 'pay', label: 'Pagar a proveedores', hint: 'Ver cuánto debo', icon: Banknote, onClick: () => setTab('suppliers') }] : []),
     ...(canOpenSuppliers && lowStock.length ? [{ id: 'order', label: 'Hacer pedido', hint: lowStock.length === 1 ? '1 producto por reponer' : `${lowStock.length} productos por reponer`, icon: ClipboardList, onClick: () => { setOrdersFocus(value => value + 1); setTab('suppliers'); } }] : []),
-    ...(canUseCustomers ? [{ id: 'customers', label: 'Clientes', hint: debtors.length ? `${debtors.length} te deben` : 'Fiado y cobros', icon: UserRound, onClick: () => setTab('customers') }] : []),
+    ...(canUseCustomers ? [{ id: 'customers', label: 'Clientes', hint: debtors.length ? `${debtors.length} te ${debtors.length === 1 ? 'debe' : 'deben'}` : 'Fiado y cobros', icon: UserRound, onClick: () => setTab('customers') }] : []),
     ...(manager ? [{ id: 'finance', label: 'Ganancias', hint: 'Cuánto te quedó este mes', icon: TrendingUp, onClick: () => setTab('finance') }] : []),
     ...(canUseMoney ? [{ id: 'money', label: 'Plata', hint: 'Cuentas, pases y retiros', icon: Landmark, onClick: () => setTab('money') }] : []),
   ];

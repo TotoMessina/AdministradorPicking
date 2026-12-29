@@ -75,7 +75,7 @@ export function WorkspaceSidebar({ state }: { state: WorkspaceState }) {
                 setTab(id as Tab);
                 setIsAiOpen(false);
                 setPosMobileView("catalog");
-                if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo(0, 0);
+                window.scrollTo(0, 0);
               }}
             >
               <Icon size={18} />

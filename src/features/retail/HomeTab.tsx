@@ -4,6 +4,8 @@ import { AlertTriangle, CheckCircle2, ChevronRight, ClipboardList, UserRound } f
 
 export interface HomeAction { id: string; label: string; hint: string; icon: LucideIcon; onClick: () => void; main?: boolean }
 
+/** Centavos solo cuando los hay. */
+const importe = (value: number) => value.toLocaleString('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const pesos = (value: number) => value.toLocaleString('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 });
 
 /** Ventas de los últimos 7 días: una sola serie, con el valor al pasar el mouse o al tocar. */
@@ -36,18 +38,18 @@ export function HomeTab({ place, cashOpen, sold, week, lowStock, remitos, action
   return <div className="home-tab">
     <section className={`home-status ${cashOpen ? 'is-open' : ''}`} aria-label="Estado del comercio">
       <div><small>{place}</small><strong>{cashOpen ? 'La caja está abierta' : 'La caja está cerrada'}</strong></div>
-      {sold && <div className="home-sold"><small>Vendido hoy</small><strong>{sold.total.toLocaleString('es-AR', { style: 'currency', currency: 'ARS' })}</strong><small>{sold.tickets} {sold.tickets === 1 ? 'venta' : 'ventas'}</small></div>}
+      {sold && <div className="home-sold"><small>Vendido hoy</small><strong>{importe(sold.total)}</strong><small>{sold.tickets} {sold.tickets === 1 ? 'venta' : 'ventas'}</small></div>}
     </section>
 
     <div className="home-actions">
       {actions.map(({ id, label, hint, icon: Icon, onClick, main }) => <button key={id} type="button" className={`home-action ${main ? 'is-main' : ''}`} disabled={disabled} onClick={onClick}>
-        <span className="home-action-icon"><Icon size={main ? 34 : 26} aria-hidden="true" /></span>
-        <strong>{label}</strong><small>{hint}</small>
+        <span className="home-action-icon"><Icon size={main ? 28 : 22} aria-hidden="true" /></span>
+        <span className="home-action-text"><strong>{label}</strong><small>{hint}</small></span>
+        {main && <ChevronRight size={24} aria-hidden="true" />}
       </button>)}
     </div>
 
-    {week.length > 0 && <WeekSales days={week} />}
-
+    <div className="home-detail">
     <section className="home-alerts" aria-label="Avisos">
       {allGood && <p className="home-alert is-good"><CheckCircle2 size={20} aria-hidden="true" /><span><strong>Todo en orden</strong><small>No hay nada para resolver ahora.</small></span></p>}
       {lowStock.length > 0 && <button type="button" className="home-alert is-warning" disabled={disabled || !onLowStock} onClick={onLowStock}>
@@ -66,6 +68,8 @@ export function HomeTab({ place, cashOpen, sold, week, lowStock, remitos, action
         {onCustomers && <ChevronRight size={18} aria-hidden="true" />}
       </button>}
     </section>
+    {week.length > 0 && <WeekSales days={week} />}
+    </div>
     {sponsored}
   </div>;
 }

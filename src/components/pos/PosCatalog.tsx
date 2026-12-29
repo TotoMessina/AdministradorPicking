@@ -2,7 +2,7 @@ import { Search, Barcode, X, Plus } from 'lucide-react';
 import { QuickProducts } from '../../features/retail/QuickProducts';
 import { formatPackStock, unitsPerPack } from '../../services/inventoryUnits';
 import { availableForCart, stockForSale } from '../../services/productComposition';
-import { money } from './posHelpers';
+import { money, hasOwnEmoji } from './posHelpers';
 import type { PosTabState } from './usePosTab';
 
 /** Búsqueda y botonera de productos. */
@@ -75,7 +75,7 @@ export function PosCatalog({ state }: { state: PosTabState }) {
                       }}
                       aria-label={p.pricingError ? `${p.name}: ${p.pricingError}` : `Agregar ${p.name}, ${money(p.price)}`}
                     >
-                      <span className="pos-search-emoji">{p.emoji || "📦"}</span>
+                      {hasOwnEmoji(p.emoji) && <span className="pos-search-emoji" aria-hidden="true">{p.emoji}</span>}
                       <div className="pos-search-info">
                         <strong>{p.name}</strong>
                         <small>{p.category} · {unitsPerPack(p.pack_size) > 1 ? formatPackStock(stockForSale(p), p.pack_size) : stockForSale(p) <= 0 ? "Sin stock" : `${stockForSale(p).toLocaleString('es-AR')} disp.`}{p.depotStock ? ` · ${p.depotStock.toLocaleString('es-AR')} en depósito` : ''}</small>

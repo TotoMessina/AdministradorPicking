@@ -24,6 +24,8 @@ export function useWorkspaceState(ctx: WorkspaceProps) {
   const [tab, setTab] = useState<Tab>(pushEntry?.view === 'transfers' ? 'catalog' : pushEntry?.view || 'home');
   const mainRef = useRef<HTMLElement>(null);
   useMobileScreenMotion(mainRef, tab);
+  // Cada pantalla empieza desde arriba, sin heredar el desplazamiento de la anterior.
+  useEffect(() => { window.scrollTo(0, 0); }, [tab]);
   const [cashView, setCashView] = useState(pushEntry?.view === 'cash' ? 'overview' : 'shift');
   const [openFromSale, setOpenFromSale] = useState(false);
   const [closeRequest, setCloseRequest] = useState(0);

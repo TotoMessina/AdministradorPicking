@@ -85,17 +85,7 @@ export function PosCheckout({ state }: { state: PosTabState }) {
           </div>}
           {method === "Efectivo" ? (
             <>
-              <label className="cash-label" htmlFor="cash-received">
-                Recibís en efectivo
-                <button
-                  type="button"
-                  className="text-button"
-                  disabled={!total}
-                  onClick={() => setCash(String(total))}
-                >
-                  Monto exacto
-                </button>
-              </label>
+              <label className="cash-label" htmlFor="cash-received">Recibís en efectivo</label>
               <div className="cash-input">
                 <span>$</span>
                 <NumberInput
@@ -110,6 +100,7 @@ export function PosCheckout({ state }: { state: PosTabState }) {
                 />
               </div>
               <div className="quick-bills">
+                <button type="button" disabled={!total} onClick={() => setCash(String(total))}>Monto exacto</button>
                 {[...new Set([500, 1000, 5000, 10000].map(step => Math.ceil((total + 0.01) / step) * step))].map((n) => (
                   <button
                     type="button"

@@ -83,7 +83,7 @@ export function GuidedStart({ store, userId, branches, registers, register, shif
   const configuredProducts = products.filter(p => p.active).length;
 
   return <>
-    {!visible && (showResume || (!ready && error)) && ((state && !state.completed_at) || error) && <section className="retail-panel">
+    {!visible && (showResume || (!ready && error)) && ((state && !state.completed_at) || error) && <section className="retail-panel guided-resume">
       <h2>Inicio del comercio</h2>
       <p>{state?.details_confirmed_at ? 'Podés retomar los pasos pendientes. Omitirlos no los marca como realizados.' : 'Confirmá los datos, cargá tus productos y prepará tu caja.'}</p>
       {error && <p role="alert">{error}</p>}

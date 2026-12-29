@@ -1,6 +1,7 @@
 import { productMargin } from '../../../services/productMarginService';
 import { compositionCost, hasComposition, stockForSale } from '../../../services/productComposition';
 import { StockBadge } from '../StockBadge';
+import { hasOwnEmoji } from '../../../components/pos/posHelpers';
 import { DollarSign, Pencil, PackagePlus, Layers, Trash2, TrendingUp } from 'lucide-react';
 import { unitsPerPack } from '../../../services/inventoryUnits';
 import { CATALOG_COLUMNS } from '../catalogEditorShared';
@@ -45,7 +46,7 @@ export function CatalogTable({ s }: { s: CatalogEditorState }) {
                   {visibleColumns.product && (
                     <td className="product-col">
                       <div className="product-title-wrap">
-                        <span className="product-emoji" aria-hidden="true">{p.emoji || "📦"}</span>
+                        {hasOwnEmoji(p.emoji) && <span className="product-emoji" aria-hidden="true">{p.emoji}</span>}
                         {canSeeHistory
                           ? <button type="button" className="product-name-button" title="Ver historial de precios" aria-label={`${p.name}: ver historial de precios`}
                             onClick={event => openHistory(p, event.currentTarget)}><strong className="product-name-text">{p.name}</strong></button>
@@ -131,7 +132,7 @@ export function CatalogTable({ s }: { s: CatalogEditorState }) {
                   {visibleColumns.stock && (
                     <td data-label="Stock" className="stock-col">
                       <StockBadge units={unitsHere(p)} min={p.minStock} shown={operationBranch ? unitsHere(p) : p.stock} note={hasComposition(p) ? 'Revisar componentes' : undefined} />
-                      {store.depot_enabled && !hasComposition(p) && <small className="depot-stock-detail">{store.branch_inventory_enabled ? `Total: ${p.stock.toLocaleString('es-AR')}` : `Salón: ${stockForSale(p).toLocaleString('es-AR')}`} · Depósito: {(p.depotStock || 0).toLocaleString('es-AR')}</small>}
+                      {store.depot_enabled && !hasComposition(p) && (!!p.depotStock || p.stock !== unitsHere(p)) && <small className="depot-stock-detail">{store.branch_inventory_enabled ? `Total: ${p.stock.toLocaleString('es-AR')}` : `Salón: ${stockForSale(p).toLocaleString('es-AR')}`} · Depósito: {(p.depotStock || 0).toLocaleString('es-AR')}</small>}
                     </td>
                   )}
                   {visibleColumns.minStock && (
@@ -156,6 +157,7 @@ export function CatalogTable({ s }: { s: CatalogEditorState }) {
                       title="Reponer stock"
                     >
                       <PackagePlus size={15} aria-hidden="true" />
+                      <span>Reponer</span>
                     </button>
                     <button
                       type="button"
@@ -167,6 +169,7 @@ export function CatalogTable({ s }: { s: CatalogEditorState }) {
                       title="Editar producto"
                     >
                       <Pencil size={14} aria-hidden="true" />
+                      <span>Editar</span>
                     </button>
                     {canCompose && (
                       <button

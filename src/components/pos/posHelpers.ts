@@ -3,6 +3,8 @@ import type { PaymentMethod } from '../../types/kiosco';
 
 export const money = (n: number) =>
   "$" + n.toLocaleString("es-AR", { maximumFractionDigits: 2 });
+/** El 📦 es el ícono por defecto: repetido en cada producto no ayuda a distinguirlos. */
+export const hasOwnEmoji = (emoji?: string | null) => !!emoji && emoji !== '📦';
 // Los borradores de otras pantallas pueden conservar diálogos montados pero ocultos.
 export const hasVisibleDialog = () => Array.from(document.querySelectorAll('[role="dialog"]:not([data-pos-payment])')).some(dialog => dialog.getClientRects().length > 0);
 export const normalize = (s: string) =>

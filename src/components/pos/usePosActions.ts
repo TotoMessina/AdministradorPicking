@@ -144,6 +144,7 @@ export function usePosActions(ctx: ReturnType<typeof posTabProps> & ReturnType<t
       setCreditCustomerId(''); setCreditQuery(''); setCreditOverOk(false);
       setPaymentOpen(false);
       setClearPending(false);
+      setQuery('');
       setMobilePosView("catalog");
       playCashChime();
       onTriggerChecklist("ticket");

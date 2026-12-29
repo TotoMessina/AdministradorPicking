@@ -65,8 +65,19 @@
   .catalog-list td { min-width: 0; padding: 2px 4px; border: 0; overflow-wrap: anywhere; }
   .catalog-list td:first-child, .catalog-list td:last-child { grid-column: 1 / -1; }
   .catalog-list td[data-label]::before { content: attr(data-label); display: block; color: var(--tone-muted); font-size: 10px; margin-bottom: 2px; }
+  .catalog-list .actions-col { width: auto; }
   .catalog-list .actions-col .button-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .catalog-list .action-icon-btn { width: 34px; height: 34px; min-width: 34px; border-radius: 8px; }
+  .catalog-list .action-icon-btn { flex: 1 1 auto; height: 40px; min-width: 40px; border-radius: 8px; }
+  .catalog-list .action-btn-delete { flex-grow: 0; }
+  .catalog-search-input-wrap { flex-basis: 100%; }
+  /* Inicio y Vender: lo que se usa a cada rato entra en la primera pantalla. */
+  .home-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-action:not(.is-main) { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+  .home-action:not(.is-main) .home-action-text { flex: none; width: 100%; }
+  .home-status { padding: 14px 16px; }
+  .home-status strong { font-size: 19px; }
+  .mobile-tab-pos .page-heading p { display: none; }
+  .quick-products .section-heading { flex-wrap: nowrap; align-items: center; }
   .pos-mobile-view-tabs { border-radius: 14px; }
   .pos-mobile-tab-btn { border-radius: 11px; }
   .pos-mobile-tab-badge { display: inline-grid; place-items: center; min-width: 19px; min-height: 19px; border-radius: 50%; background: var(--tone-accent); color: white; }

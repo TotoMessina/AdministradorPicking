@@ -11,7 +11,7 @@ import { SaleReceptorPicker } from './SaleReceptorPicker';
 import { retrySaleBilling } from '../../services/billingService';
 import { SaleReturn, SaleReturnBadge, saleNet } from './SaleReturn';
 
-const money = (n: number) => '$' + n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (n: number) => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 export function SalesOverview({ storeId, store, branches, registers, shifts, ledgers, products = [], revision, run, busy, onTicket, onSaleMoved, canManage = true, canAttachInvoice = canManage, canMoveSale, canRefund = false, refundShift }: { storeId: string; store?: Store; branches: Branch[]; registers: Register[]; shifts: Shift[]; ledgers: SalesLedger[]; products?: Product[]; revision: number; run: Run; busy: boolean; onTicket: (s: KioscoSale) => void; onSaleMoved?: (s: KioscoSale) => void; canManage?: boolean; canAttachInvoice?: boolean; canMoveSale?: (s: KioscoSale) => boolean; canRefund?: boolean; refundShift?: string }) {
