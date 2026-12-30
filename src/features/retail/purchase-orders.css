@@ -51,3 +51,31 @@
 @media (max-width: 760px) { .retail-panel .purchase-orders.retail-panel { padding: 0; border: 0; box-shadow: none; } }
 .purchase-orders .location-transfer-sheet tbody th { white-space: normal; overflow-wrap: anywhere; }
 @container (max-width: 270px) { .purchase-orders .location-transfer-sheet tbody tr { grid-template-columns: repeat(4, auto); } .purchase-orders .location-transfer-sheet td.location-transfer-qty { grid-column: 1 / -1; text-align: left; } }
+/* Compra con presupuesto. */
+.purchase-orders-panel:not([hidden]), .budget-purchase, .budget-purchase-result { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.budget-purchase-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.budget-purchase-form > label:first-child { display: grid; flex: 0 1 300px; gap: 6px; }
+.budget-purchase-form > .primary-button { min-height: 44px; }
+.budget-purchase-form details { flex: 1 1 100%; }
+.budget-purchase-form summary, .budget-purchase-out summary { width: fit-content; padding: 6px 0; cursor: pointer; font-weight: 600; font-size: 13px; }
+.budget-purchase-form fieldset { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 4px 14px; margin: 0; padding: 10px 14px; border: 1px solid var(--tone-border); border-radius: 10px; }
+.budget-purchase-form fieldset label, .budget-purchase-check { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14px; }
+.budget-purchase-form input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin: 0; }
+.budget-purchase-check { flex: 1 1 100%; }
+.budget-purchase-note { margin: 0; padding: 10px 12px; border-left: 4px solid #d9902f; border-radius: 8px; background: color-mix(in srgb, #d9902f 10%, var(--tone-surface)); font-size: 14px; }
+.budget-purchase-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.budget-purchase-totals > div { display: grid; align-content: space-between; gap: 2px; padding: 10px 12px; border: 1px solid var(--tone-border); border-radius: 10px; }
+.budget-purchase-totals dt { color: var(--tone-muted); font-size: 12px; }
+.budget-purchase-totals dd { margin: 0; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.budget-purchase-totals .is-over { border-color: var(--tone-danger); }
+.budget-purchase-totals .is-over dd { color: var(--tone-danger); }
+.budget-purchase-supplier { display: grid; gap: 6px; max-width: 360px; }
+.budget-purchase-out ul { display: grid; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.budget-purchase-out small { display: block; color: var(--tone-muted); font-size: 12px; }
+@container purchase-orders (max-width: 620px) {
+  .budget-purchase-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .budget-purchase-form > label:first-child, .budget-purchase-form > .primary-button { flex: 1 1 100%; }
+  .budget-purchase-form > .primary-button { justify-content: center; }
+  .purchase-orders .budget-purchase .location-transfer-sheet tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .purchase-orders .budget-purchase .location-transfer-sheet td.location-transfer-qty { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+}

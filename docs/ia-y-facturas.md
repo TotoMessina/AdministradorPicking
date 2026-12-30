@@ -568,6 +568,20 @@ En **Proveedores → Pedidos**, o con **Hacer pedido** en Inicio cuando hay prod
 - **Enviar:** **WhatsApp** abre el chat del proveedor con el texto listo, usando el teléfono de su ficha. **Copiar** lo deja en el portapapeles. Nada se envía solo, y al usar cualquiera de los dos el pedido queda como enviado.
 - **Al recibir:** al cargar la factura con el lector de siempre, en la misma sucursal, se guarda lo que entró en el pedido abierto más reciente de ese proveedor. El pedido muestra faltantes, sobrantes, productos que no estaban pedidos y aumentos de costo contra el costo que tenía cada producto al pedir. La propuesta de precios del lector no cambió.
 
+### Comprar con presupuesto
+
+**Proveedores → Pedidos → Con presupuesto** reparte la plata que se escribe entre lo que se vende en la sucursal elegida. No usa IA ni requiere SQL nuevo.
+
+- **Orden:** primero lo que alcanza para menos de 3 días; después, lo que falta para los días a cubrir. En cada paso va antes lo que más ganancia deja por peso, contando solo las unidades del bulto que se venden en el plazo.
+- **Límites:** la recomendación nunca pasa del presupuesto. Solo recomienda lo que se vendió en el período y no compra de más para llegar al aviso de stock; lo único extra es lo que obliga el bulto. Si el bulto alcanza para más de 30 días (o el doble del plazo, si es mayor), prueba con el display y, si tampoco sirve, lo deja afuera.
+- **Quedó afuera:** lista lo que no entró en el presupuesto y lo que tiene el costo sin cargar, el precio sin cargar o igual o menor al costo.
+- **Insumos:** no tienen ganancia propia; se ordenan con la ganancia promedio del resto.
+- **Costos y precios:** usa el último costo cargado y el precio principal, no las listas por sucursal.
+- **Pedidos abiertos:** lo guardado y lo enviado se cuenta como si ya hubiera llegado; se puede destildar.
+- **Guardar:** deja un pedido por proveedor. Si hay uno guardado sin enviar, avisa y le suma las cantidades; si ya se envió, crea otro. A los productos sin proveedor se les escribe a quién se le compran, sin cambiar su ficha.
+
+La compra armada no cambia sola: al tocar los datos hay que usar **Volver a armar**. Al editar cantidades se puede pasar del presupuesto; lo avisa y no lo impide.
+
 ### Guía de Pruebas — pedidos
 
 En http://localhost:3001/, con un comercio de pruebas y la migración aplicada.

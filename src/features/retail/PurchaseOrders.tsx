@@ -8,6 +8,8 @@ import type { Run } from './Management';
 import { normalizeSupplierText } from '../../services/supplierMappingService';
 import { hasComposition } from '../../services/productComposition';
 import { compareReceipt, orderMessage, purchaseOrders, suggestOrders, suggestionFor, supplierGroup, whatsappLink, type PurchaseOrder, type SupplierGroup, type Velocity } from './purchaseOrderApi';
+import { BudgetPurchase } from './BudgetPurchase';
+import { SectionNav } from './SectionNav';
 import { adContact, adLabels, trackAd, useAdViews, useAds, type SupplierOffer } from './ads';
 import './purchase-orders.css';
 import './ads.css';
@@ -23,6 +25,7 @@ const perDay = (value: number) => value ? value.toLocaleString('es-AR', { maximu
 export function PurchaseOrders({ store, branches, products, run, busy, active }: {
   store: Store; branches: Branch[]; products: Product[]; run: Run; busy: boolean; active: boolean;
 }) {
+  const [view, setView] = useState('suggested');
   const [branchId, setBranchId] = useState(branches[0]?.id || '');
   const [coverDays, setCoverDays] = useState('7');
   const [salesDays, setSalesDays] = useState('28');
@@ -136,11 +139,18 @@ export function PurchaseOrders({ store, branches, products, run, busy, active }:
       <button type="button" className="secondary-button" disabled={disabled || loading} onClick={() => void load()}><RefreshCw size={15} /> Actualizar</button>
     </div>
     {error && <p role="alert" className="error-banner">{error}</p>}
+    <SectionNav name="purchase-orders" label="Cómo armar el pedido" value={view} onChange={setView} disabled={busy}
+      sections={[{ id: 'suggested', label: 'Lo que falta' }, { id: 'budget', label: 'Con presupuesto' }]} />
     <div className="purchase-orders-filters">
       {branches.length > 1 && <label>Sucursal<select value={branchId} onChange={event => setBranchId(event.target.value)}>{branches.map(branch => <option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></label>}
       <label>Cubrir (días)<NumberInput min={1} max={120} step={1} value={coverDays} onValueChange={setCoverDays} /></label>
       <label>Según ventas de los últimos (días)<NumberInput min={1} max={180} step={1} value={salesDays} onValueChange={setSalesDays} /></label>
     </div>
+    <div hidden={view !== 'budget'} role="tabpanel" id="purchase-orders-panel-budget" aria-labelledby="purchase-orders-tab-budget">
+      <BudgetPurchase store={store} branchId={branchId} branchName={branchName(branchId)} products={products} suppliers={suppliers} supplierOptions={supplierOptions}
+        velocity={velocity} orders={orders} salesDays={days} coverDays={cover} run={run} disabled={disabled || loading} onSaved={load} />
+    </div>
+    <div hidden={view !== 'suggested'} role="tabpanel" id="purchase-orders-panel-suggested" aria-labelledby="purchase-orders-tab-suggested" className="purchase-orders-panel">
     <div className="purchase-orders-manual">
       <label>Armar un pedido para<select value={newSupplier} onChange={event => setNewSupplier(event.target.value)} disabled={disabled}>
         <option value="">Elegí un proveedor</option>{supplierOptions.map(row => <option key={row.key} value={row.key}>{row.name}</option>)}
@@ -200,6 +210,7 @@ export function PurchaseOrders({ store, branches, products, run, busy, active }:
           : <small>Estos productos no tienen proveedor. Asignalo en la ficha del producto para pedirlos.</small>}
       </article>;
     })}
+    </div>
 
     <h3>Pedidos guardados</h3>
     {!orders.length && !loading && <p className="purchase-orders-empty">Todavía no guardaste pedidos.</p>}
